@@ -260,9 +260,17 @@ namespace FCS_HomeSolutions.Configuration
 
             if (CustomFoods.Any()) return;
 
-            var smlCTPatcher = typeof(CraftTreeHandler).Assembly.GetType("SMLHelper.V2.Patchers.CraftTreePatcher");
-            var customTrees = (Dictionary<CraftTree.Type, ModCraftTreeRoot>) smlCTPatcher
-                .GetField("CustomTrees", BindingFlags.NonPublic | BindingFlags.Static).GetValue(null);
+            // Nautilus keeps modded craft trees in the internal Nautilus.Patchers.CraftTreePatcher.CustomTrees
+            // (SMLHelper.V2.Patchers.CraftTreePatcher before). Missing => no custom food trees, not an exception.
+            var ctPatcher = typeof(CraftTreeHandler).Assembly.GetType("Nautilus.Patchers.CraftTreePatcher");
+            var customTrees = ctPatcher?.GetField("CustomTrees", BindingFlags.NonPublic | BindingFlags.Static)
+                ?.GetValue(null) as Dictionary<CraftTree.Type, ModCraftTreeRoot>;
+            if (customTrees == null)
+            {
+                QuickLogger.Warning("Could not read Nautilus custom craft trees; custom food trees are ignored.");
+                return;
+            }
+
             foreach (KeyValuePair<CraftTree.Type, ModCraftTreeRoot> entry in customTrees)
             {
                 QuickLogger.Debug($"Crafting Tree: {entry.Key}");

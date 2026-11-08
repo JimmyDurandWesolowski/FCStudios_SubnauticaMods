@@ -209,6 +209,7 @@
     <Compile Include="Patches/MissionHUD.cs" />
     <Compile Include="Patches/PDAScannerPatch.cs" />
     <Compile Include="Patches/ConstructablePatch.cs" />
+    <Compile Include="Patches/PowerRelayPreviewPatch.cs" />
     <Compile Include="Patches/PlayerPatch.cs" />
     <Compile Include="Patches/PowerIndicatorPatch.cs" />
     <Compile Include="Patches/Storage_Patcher.cs" />

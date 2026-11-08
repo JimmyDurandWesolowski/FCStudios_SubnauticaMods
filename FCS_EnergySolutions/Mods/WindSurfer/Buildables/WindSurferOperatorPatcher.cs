@@ -263,7 +263,7 @@ namespace FCS_EnergySolutions.Mods.WindSurfer.Buildables
             prefab.AddComponent<WindSurferOperatorController>();
 
 
-            Resources.UnloadAsset(solarPowerRelay);
+            // Resources.UnloadAsset(solarPowerRelay); // 2.0+: refuses components ("UnloadAsset may only be used on individual assets"); it is the vanilla Solar Panel prefab anyway
 
             //Apply the glass shader here because of autosort lockers for some reason doesnt like it.
             MaterialHelpers.ApplyGlassShaderTemplate(prefab, "_glass", Mod.ModPackID);

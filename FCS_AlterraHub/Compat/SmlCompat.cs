@@ -59,9 +59,29 @@ namespace FCS_AlterraHub.Compat
                 QuickLogger.Error($"[{ClassID}] prefab factory threw: {e}");
             }
 
-            if (routine != null)
+            // Step the factory by hand instead of `yield return routine`: a nested coroutine costs at
+            // least one frame, and FCS factories return an *active* clone. During that frame the clone
+            // would run Start() as a live world object (FCS device init errors, and LargeWorldEntity
+            // registering it as a stray entity that can end up in the save). Synchronous factories now
+            // complete in the same frame, and the clone is deactivated before anything else runs.
+            while (routine != null)
             {
-                yield return routine;
+                bool moved;
+                try
+                {
+                    moved = routine.MoveNext();
+                }
+                catch (Exception e)
+                {
+                    QuickLogger.Error($"[{ClassID}] prefab factory threw: {e}");
+                    break;
+                }
+
+                if (!moved) break;
+
+                var partial = result.Get();
+                if (partial != null && partial.scene.IsValid()) partial.SetActive(false);
+                yield return routine.Current;
             }
 
             var go = result.Get();
@@ -71,6 +91,9 @@ namespace FCS_AlterraHub.Compat
                 yield break;
             }
 
+            // Scene instances (not bundle assets) must be inactive before Nautilus caches them; Nautilus
+            // re-enables them under its inactive cache root, so they never become live world objects.
+            if (go.scene.IsValid()) go.SetActive(false);
             gameObject.Set(go);
         }
     }

@@ -23,9 +23,10 @@ namespace FCS_AlterraHub.Mods.FCSDataBox.Mono
         {
             if (KnownTech.Contains(UnlockTechType))
             {
+                // Cancel first: if Start() throws, don't retry (and log) every second forever.
+                CancelInvoke(nameof(CheckIfUnlocked));
                 _bluePrintDataBox.used = true;
                 _bluePrintDataBox.Start();
-                CancelInvoke(nameof(CheckIfUnlocked));
             }
         }
     }

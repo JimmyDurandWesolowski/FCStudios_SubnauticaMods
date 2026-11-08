@@ -109,7 +109,7 @@ namespace FCS_EnergySolutions.Mods.JetStreamT242.Buildables
                 prefab.AddComponent<TechTag>().type = TechType;
                 prefab.AddComponent<JetStreamT242Controller>();
                 
-                Resources.UnloadAsset(solarPowerRelay);
+                // Resources.UnloadAsset(solarPowerRelay); // 2.0+: refuses components ("UnloadAsset may only be used on individual assets"); it is the vanilla Solar Panel prefab anyway
 
                 return prefab;
             }
@@ -181,7 +181,7 @@ namespace FCS_EnergySolutions.Mods.JetStreamT242.Buildables
             prefab.AddComponent<TechTag>().type = TechType;
             prefab.AddComponent<JetStreamT242Controller>();
 
-            Resources.UnloadAsset(solarPowerRelay);
+            // Resources.UnloadAsset(solarPowerRelay); // 2.0+: refuses components ("UnloadAsset may only be used on individual assets"); it is the vanilla Solar Panel prefab anyway
             gameObject.Set(prefab);
             yield break;
         }

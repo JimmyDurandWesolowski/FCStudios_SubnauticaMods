@@ -262,8 +262,9 @@ namespace FCS_ProductionSolutions.Mods.DeepDriller.Managers
 
         internal void SetPingName(string beaconName)
         {
+            // 2.0+: SetLabel notifies PingManager itself once the ping is initialized; notifying
+            // earlier throws (PingInstance.Id is unavailable until Start/deserialization).
             _ping.SetLabel(beaconName);
-            PingManager.NotifyRename(_ping);
         }
 
         internal void EmptyDrill()

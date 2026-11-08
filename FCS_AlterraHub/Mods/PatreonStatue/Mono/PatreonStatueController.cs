@@ -193,12 +193,30 @@ namespace FCS_AlterraHub.Mods.PatreonStatue.Mono
         private void GetPatreonData()
         {
             if(PatreonCollector.GetIsRunning()) return;
-            LoadingScreen.SetActive(false);
-            CreditScreen.SetActive(true);
+            LoadingScreen?.SetActive(false);
+            CreditScreen?.SetActive(true);
             _value = 1f;
-            scrollCredits = true;
             _totalPatreons = PatreonCollector.GetTotalPatrons();
             CancelInvoke(nameof(GetPatreonData));
+
+            if (_totalPatreons == 0)
+            {
+                // Patreon list unavailable (the 2022 API token no longer works): show a static thank-you.
+                scrollCredits = false;
+                if (nameSlot != null)
+                {
+                    nameSlot.text = "Thank you to all FCStudios Patreon supporters!";
+                    nameSlot.color = Color.white;
+                }
+
+                if (counterText != null)
+                {
+                    counterText.text = string.Empty;
+                }
+                return;
+            }
+
+            scrollCredits = true;
         }
 
         private void Update()

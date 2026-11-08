@@ -27,6 +27,10 @@ namespace FCS_AlterraHub.DataCollectors
             CoroutineHost.StartCoroutine( GetDataAsync("https://www.patreon.com/api/oauth2/api/campaigns/5265416/pledges?include=patron.null"));
         }
 
+        // The Patreon API token shipped in 2022 no longer works (FCStudios stopped updating the mod),
+        // so any failure must end the "loading" state instead of leaving the statue waiting forever.
+        private const float RequestTimeout = 15f;
+
         private static IEnumerator GetDataAsync(string request)
         {
             _isRunning = true;
@@ -36,54 +40,79 @@ namespace FCS_AlterraHub.DataCollectors
                 {"authorization", "Bearer " + accessToken}
             };
 
-            //QuickLogger.Debug("1");
-
-            WWW patreonRequest = new WWW(request, null, headers);
-
-            while (!patreonRequest.isDone)
+            string next = null;
+            using (WWW patreonRequest = new WWW(request, null, headers))
             {
-                yield return null;
+                float elapsed = 0f;
+                while (!patreonRequest.isDone && elapsed < RequestTimeout)
+                {
+                    elapsed += Time.unscaledDeltaTime;
+                    yield return null;
+                }
+
+                if (!patreonRequest.isDone)
+                {
+                    Finish($"Patreon request timed out after {RequestTimeout}s.");
+                    yield break;
+                }
+
+                if (!string.IsNullOrEmpty(patreonRequest.error) || string.IsNullOrWhiteSpace(patreonRequest.text))
+                {
+                    Finish($"Patreon request failed: {patreonRequest.error ?? "empty response"}");
+                    yield break;
+                }
+
+                PatreonObj account;
+                try
+                {
+                    account = JsonConvert.DeserializeObject<PatreonObj>(patreonRequest.text);
+                }
+                catch (System.Exception e)
+                {
+                    Finish($"Patreon response could not be read: {e.Message}");
+                    yield break;
+                }
+
+                if (account?.included != null)
+                {
+                    foreach (Patron patron in account.included)
+                    {
+                        var name = patron?.attributes?.full_name;
+                        if (!string.IsNullOrWhiteSpace(name))
+                        {
+                            users.Add(name);
+                        }
+                    }
+                }
+
+                if (account?.links != null && account.links.TryGetValue("next", out var link) && !string.IsNullOrWhiteSpace(link))
+                {
+                    next = link;
+                }
             }
 
-            //QuickLogger.Debug("2");
-
-            if(string.IsNullOrWhiteSpace(patreonRequest.text)) yield break;
-            //QuickLogger.Debug("3");
-            PatreonObj account = JsonConvert.DeserializeObject<PatreonObj>(patreonRequest.text);
-            //QuickLogger.Debug("4");
-            if (account == null || account.included == null)
+            if (next != null)
             {
-                _isRunning = false;
-                PrintResults();
+                yield return new WaitForSeconds(1.0f);
+                QuickLogger.Debug("Attempting to add more names");
+                yield return GetDataAsync(next);
                 yield break;
             }
-            //QuickLogger.Debug("5");
-            foreach (Patron patron in account.included)
+
+            Finish(null);
+        }
+
+        private static void Finish(string error)
+        {
+            if (error != null)
             {
-                if (patron != null && !string.IsNullOrWhiteSpace(patron.attributes.full_name))
-                {
-                    users.Add(patron.attributes.full_name);
-                }
-            }
-            //QuickLogger.Debug("6");
-            if (account.links.ContainsKey("next"))
-            {
-                if (!string.IsNullOrWhiteSpace(account.links["next"]))
-                {
-                    yield return new WaitForSeconds(1.0f);
-                    QuickLogger.Debug("Attempting to add more names");
-                    yield return GetDataAsync(account.links["next"]);
-                }
-            }
-            else
-            {
-                _isRunning = false;
-                _dataHasBeenCollected = true;
-                PrintResults();
+                QuickLogger.Warning($"{error} The Patreon statue will show its fallback message.");
             }
 
+            _isRunning = false;
+            _dataHasBeenCollected = true;
             QuickLogger.Debug("---- End Data Collection --- ");
-            yield break;
+            PrintResults();
         }
 
         private static void PrintResults()
@@ -98,7 +127,7 @@ namespace FCS_AlterraHub.DataCollectors
 
         public static string GetPatreon(int index)
         {
-            return users.ElementAt(index);
+            return index >= 0 && index < users.Count ? users.ElementAt(index) : string.Empty;
         }
 
         public static bool GetIsRunning()

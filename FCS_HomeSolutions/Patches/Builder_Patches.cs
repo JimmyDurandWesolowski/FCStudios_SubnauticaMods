@@ -49,10 +49,13 @@ namespace FCS_HomeSolutions.Patches
         [HarmonyPatch(typeof(Builder), nameof(Builder.CheckSpace), new Type[] { typeof(Vector3), typeof(Quaternion), typeof(List<OrientedBounds>), typeof(int), typeof(Collider), typeof(List<GameObject>) })]
         internal class Builder_CheckSpace_Patch
         {
+            private static readonly List<Collider> Overlapped = new List<Collider>();
+
             [HarmonyPostfix]
-            public static void Postfix(Collider allowedCollider, List<GameObject> obstacles)
+            public static void Postfix(Vector3 position, Quaternion rotation, List<OrientedBounds> localBounds,
+                int layerMask, Collider allowedCollider, List<GameObject> obstacles)
             {
-                if (obstacles == null || obstacles.Count == 0 || allowedCollider == null ||
+                if (obstacles == null || obstacles.Count == 0 || allowedCollider == null || localBounds == null ||
                     Builder.constructableTechType != Mod.CurtainTechType)
                     return;
 
@@ -60,15 +63,26 @@ namespace FCS_HomeSolutions.Patches
 
                 if (allowedDeconstructable == null || allowedDeconstructable.recipe != TechType.BaseWindow) return;
 
+                // The game clears Builder.sCollidersList before returning, so redo the overlap test it did.
                 var deconstructables = new List<BaseDeconstructable>();
-                foreach (Collider collider in Builder.sCollidersList)
+                if (rotation.IsDistinguishedIdentity()) rotation = Quaternion.identity;
+                foreach (OrientedBounds bounds in localBounds)
                 {
-                    if (collider == null) continue;
-                    var deconstructable = collider.gameObject.GetComponentInParent<BaseDeconstructable>();
+                    if (!(bounds.extents.x > 0f) || !(bounds.extents.y > 0f) || !(bounds.extents.z > 0f)) continue;
+                    var boundsRotation = bounds.rotation.IsDistinguishedIdentity() ? Quaternion.identity : bounds.rotation;
+                    Builder.GetOverlappedColliders(position + rotation * bounds.position, rotation * boundsRotation,
+                        bounds.extents, layerMask, QueryTriggerInteraction.Ignore, Overlapped);
 
-                    if (deconstructable != null && !deconstructables.Contains(deconstructable))
-                        deconstructables.Add(deconstructable);
+                    foreach (Collider collider in Overlapped)
+                    {
+                        if (collider == null || collider == allowedCollider) continue;
+                        var deconstructable = collider.gameObject.GetComponentInParent<BaseDeconstructable>();
+
+                        if (deconstructable != null && !deconstructables.Contains(deconstructable))
+                            deconstructables.Add(deconstructable);
+                    }
                 }
+                Overlapped.Clear();
 
                 if (deconstructables.Count == 1 && !deconstructables.Contains(allowedDeconstructable) &&
                     acceptableColliders.Contains(deconstructables[0].recipe))

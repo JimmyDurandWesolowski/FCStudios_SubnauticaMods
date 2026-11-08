@@ -49,7 +49,7 @@ namespace FCS_AlterraHub.Mods.AlterraHubDepot.Spawnable
 
                 prefab.AddComponent<GenericHandTarget>();
                 
-                prefab.AddComponent<BlueprintHandTarget>();
+                var blueprintHandTarget = prefab.AddComponent<BlueprintHandTarget>();
 
                 prefab.AddComponent<FCSDataBoxController>();
                 
@@ -57,6 +57,9 @@ namespace FCS_AlterraHub.Mods.AlterraHubDepot.Spawnable
                 resourceTracker.overrideTechType = TechType.Databox;
                 resourceTracker.prefabIdentifier = prefabIdentifier;
                 resourceTracker.rb = rb;
+                // 2.0+: BlueprintHandTarget.OnTargetUsed calls resourceTracker.OnBlueprintHandTargetUsed()
+                // unconditionally, so the tracker must be linked (it was looked up implicitly before).
+                blueprintHandTarget.resourceTracker = resourceTracker;
 
                 var entityTag = prefab.AddComponent<EntityTag>();
                 entityTag.slotType = EntitySlot.Type.Small;
