@@ -1,9 +1,7 @@
 ﻿using System.Collections.Generic;
-using QModManager.API;
-using SMLHelper.V2.Crafting;
-using SMLHelper.V2.Handlers;
+using Nautilus.Crafting;
+using Nautilus.Handlers;
 #if SUBNAUTICA
-using RecipeData = SMLHelper.V2.Crafting.TechData;
 #endif
 namespace FCS_ProductionSolutions.Mods.AutoCrafter.Helpers
 {
@@ -24,7 +22,7 @@ namespace FCS_ProductionSolutions.Mods.AutoCrafter.Helpers
 
             if (GameModeUtils.RequiresBlueprints())
             {
-                if (!QModServices.Main.ModPresent("UITweaks"))
+                if (!FCS_AlterraHub.Compat.ModServices.ModPresent("UITweaks"))
                 {
                     RecipeData data = GetData(techType);
                     int ingredientCount = data?.ingredientCount ?? 0;
@@ -42,13 +40,12 @@ namespace FCS_ProductionSolutions.Mods.AutoCrafter.Helpers
                 }
                 else
                 {
-#if SUBNAUTICA
-                    if (CraftData.techData.TryGetValue(techType, out CraftData.TechData data))
+                    // 2.0+: recipes live in TechData (CraftData.techData/IIngredient were removed).
+                    var ingredients = TechData.GetIngredients(techType);
+                    if (ingredients != null)
                     {
-                        int ingredientCount = data?.ingredientCount ?? 0;
-                        for (int i = 0; i < ingredientCount; i++)
+                        foreach (Ingredient ingredient in ingredients)
                         {
-                            IIngredient ingredient = data.GetIngredient(i);
                             if (!BlackList.Contains(techType) &&
                                 !CrafterLogic.IsCraftRecipeUnlocked(ingredient.techType))
                             {
@@ -59,8 +56,6 @@ namespace FCS_ProductionSolutions.Mods.AutoCrafter.Helpers
                             }
                         }
                     }
-#elif BELOWZERO
-#endif
                 }
             }
 
@@ -72,7 +67,7 @@ namespace FCS_ProductionSolutions.Mods.AutoCrafter.Helpers
 
         internal static RecipeData GetData(TechType techType)
         {
-            return CraftDataHandler.GetTechData(techType);
+            return CraftDataHandler.GetRecipeData(techType);
         }
 
         public static void Inc<T>(this Dictionary<T, int> dictionary, T key, int value = 1)

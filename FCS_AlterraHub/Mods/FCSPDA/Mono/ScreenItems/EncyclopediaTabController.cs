@@ -400,11 +400,8 @@ namespace FCS_AlterraHub.Mods.FCSPDA.Mono.ScreenItems
                 entry.timeCapsuleId = null;
             }
 
-#if SUBNAUTICA
-            if (entryData == null || entryData.timeCapsule) return null;
-#else
+            // Time capsules were removed from the game in 2.0.
             if (entryData == null) return null;
-#endif
             CraftNode parent = PDAEncyclopedia.GetParent(entryData, true);
             if (parent[entryData.key] is not null) return null;
             

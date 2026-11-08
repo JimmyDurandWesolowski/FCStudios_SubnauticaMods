@@ -40,14 +40,13 @@ using FCS_HomeSolutions.Mods.TrashRecycler.Buildable;
 using FCS_HomeSolutions.Mods.TV.Buildable;
 using FCSCommon.Utilities;
 using HarmonyLib;
-using QModManager.API.ModLoading;
-using SMLHelper.V2.Handlers;
-using SMLHelper.V2.Utility;
+using BepInEx;
+using Nautilus.Handlers;
+using Nautilus.Utility;
 using UnityEngine;
 using Settings = FCS_HomeSolutions.Buildables.Settings;
 
 #if SUBNAUTICA
-    using Sprite = Atlas.Sprite;
 #endif
 
 namespace FCS_HomeSolutions
@@ -58,16 +57,23 @@ namespace FCS_HomeSolutions
 
     //TODO Change the media location to be a list of locations instead of the folder
 
-    [QModCore]
-    public class QPatch
+    [BepInPlugin("FCSHomeSolutions", "FCS Home Solutions", "1.1.1.96")]
+    [BepInDependency("com.snmodding.nautilus")]
+    [BepInDependency("FCSAlterraHub")]
+    public class QPatch : BaseUnityPlugin
     {
-        internal static Config Configuration { get; } = OptionsPanelHandler.Main.RegisterModOptions<Config>();
+        // BepInEx entry point (replaces QModManager's [QModPatch]).
+        private void Awake()
+        {
+            Patch();
+        }
+
+
+        internal static Config Configuration { get; } = OptionsPanelHandler.RegisterModOptions<Config>();
 
         internal static Dictionary<string, Texture2D> Patterns = new();
 
         internal static Dictionary<Texture2D, Sprite> PatternsIcon = new();
-        
-        [QModPatch]
         public void Patch()
         {
             FCSAlterraHubService.PublicAPI.RegisterModPack(Mod.ModPackID,Mod.ModBundleName, Assembly.GetExecutingAssembly());
@@ -246,7 +252,7 @@ namespace FCS_HomeSolutions
             PatchToolTipFactory(harmony);
 
             //Register debug commands
-            ConsoleCommandsHandler.Main.RegisterConsoleCommands(typeof(DebugCommands));
+            ConsoleCommandsHandler.RegisterConsoleCommands(typeof(DebugCommands));
         }
 
         private void PatchWalls()

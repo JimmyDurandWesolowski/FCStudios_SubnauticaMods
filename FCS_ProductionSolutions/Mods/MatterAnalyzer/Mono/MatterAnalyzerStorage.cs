@@ -45,7 +45,7 @@ namespace FCS_ProductionSolutions.Mods.MatterAnalyzer.Mono
 
                 if (growingPlant != null)
                 {
-#if SUBNAUTICA
+#if SUBNAUTICA_LEGACY // pre-2.0 API; 2.0+ shares the Below Zero API below
                     var pickPrefab = GetPickPrefab(growingPlant);
                     
                     if (pickPrefab != null)
@@ -96,7 +96,7 @@ namespace FCS_ProductionSolutions.Mods.MatterAnalyzer.Mono
             return true;
         }
 
-#if SUBNAUTICA
+#if SUBNAUTICA_LEGACY // grownModelPrefab is an Addressables reference in 2.0+
         private static PickPrefab GetPickPrefab(GrowingPlant growingPlant)
         {
             return growingPlant.grownModelPrefab.GetComponentInChildren<PickPrefab>();

@@ -275,9 +275,9 @@ namespace FCS_HomeSolutions.Mods.Microwave.Mono
 
 #if SUBNAUTICA
             TechType foodData = TechType.None;
-            if (CraftData.cookedCreatureList.ContainsKey(techType))
+            if (FcsGameData.CookedCreatureList.ContainsKey(techType))
             {
-                foodData = CraftData.cookedCreatureList[techType];
+                foodData = FcsGameData.CookedCreatureList[techType];
 #else
             var foodData = TechData.GetProcessed(techType);
             if (foodData != TechType.None)
@@ -313,7 +313,7 @@ namespace FCS_HomeSolutions.Mods.Microwave.Mono
 
         private float GetCookingTime()
         {
-#if SUBNAUTICA
+#if SUBNAUTICA_LEGACY // pre-2.0 API; 2.0+ shares the Below Zero API below
             if (CraftData.GetCraftTime(_pendingItem.ReturnItem, out var duration))
 #else
             if (TechData.GetCraftTime(_pendingItem.ReturnItem, out var duration))
@@ -373,7 +373,7 @@ namespace FCS_HomeSolutions.Mods.Microwave.Mono
                 };
 #endif
 
-                //foreach (var item in CraftData.cookedCreatureList)
+                //foreach (var item in FcsGameData.CookedCreatureList)
                 //{
                 //    _allowedTech.Add(item.Key);
                 //}

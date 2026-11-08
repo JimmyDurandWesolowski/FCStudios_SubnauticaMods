@@ -157,7 +157,7 @@ namespace FCS_HomeSolutions.Mods.Stove.Mono
         private float GetCookingTime()
         {
             if (
-#if SUBNAUTICA
+#if SUBNAUTICA_LEGACY // pre-2.0 API; 2.0+ shares the Below Zero API below
                 CraftData.GetCraftTime
 #else
                 TechData.GetCraftTime
@@ -216,7 +216,7 @@ namespace FCS_HomeSolutions.Mods.Stove.Mono
             {
                 RawTechType = cookingItem.TechType;
                 CookedTechType = cookingItem.ReturnItem;
-#if SUBNAUTICA
+#if SUBNAUTICA_LEGACY // pre-2.0 API; 2.0+ shares the Below Zero API below
                 CraftData.craftingTimes.TryGetValue(cookingItem.ReturnItem, out float value);
 #else
                 TechData.GetCraftTime(cookingItem.ReturnItem, out float value);

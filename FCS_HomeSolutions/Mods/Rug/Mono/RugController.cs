@@ -188,7 +188,7 @@ namespace FCS_HomeSolutions.Mods.Rug.Mono
         public override bool OverrideCustomUseText(out string message)
         {
 
-            message = AuxPatchers.RugInteractionFormat(GameInput.GetBindingName(GameInput.Button.AltTool, GameInput.BindingSet.Primary));
+            message = AuxPatchers.RugInteractionFormat(FcsInput.GetBindingName(GameInput.Button.AltTool, GameInput.BindingSet.Primary));
             return true;
         }
     }

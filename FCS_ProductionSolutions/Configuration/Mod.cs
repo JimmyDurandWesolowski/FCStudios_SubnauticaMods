@@ -13,8 +13,8 @@ using FCS_ProductionSolutions.Mods.AutoCrafter.Models;
 using FCS_ProductionSolutions.Mods.HydroponicHarvester.Buildable;
 using FCS_ProductionSolutions.Structs;
 using FCSCommon.Utilities;
-using SMLHelper.V2.Crafting;
-using SMLHelper.V2.Utility;
+using Nautilus.Crafting;
+using Nautilus.Utility;
 using UnityEngine;
 
 namespace FCS_ProductionSolutions.Configuration

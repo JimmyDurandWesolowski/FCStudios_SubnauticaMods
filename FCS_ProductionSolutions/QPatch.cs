@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using FCS_AlterraHub.Compat;
 using System.IO;
 using System.Reflection;
 using FCS_AlterraHub.Helpers;
@@ -16,18 +17,25 @@ using FCS_ProductionSolutions.Mods.HydroponicHarvester.Buildable;
 using FCS_ProductionSolutions.Mods.MatterAnalyzer.Buildable;
 using FCSCommon.Utilities;
 using HarmonyLib;
-using QModManager.API.ModLoading;
-using SMLHelper.V2.Handlers;
-using SMLHelper.V2.Utility;
+using BepInEx;
+using Nautilus.Handlers;
+using Nautilus.Utility;
 
 namespace FCS_ProductionSolutions
 {
-    [QModCore]
-    public class QPatch
+    [BepInPlugin("FCSProductionSolutions", "FCS Production Solutions", "1.0.1.117")]
+    [BepInDependency("com.snmodding.nautilus")]
+    [BepInDependency("FCSAlterraHub")]
+    public class QPatch : BaseUnityPlugin
     {
-        internal static Config Configuration { get; } = OptionsPanelHandler.Main.RegisterModOptions<Config>();
+        // BepInEx entry point (replaces QModManager's [QModPatch]).
+        private void Awake()
+        {
+            Patch();
+        }
 
-        [QModPatch]
+
+        internal static Config Configuration { get; } = OptionsPanelHandler.RegisterModOptions<Config>();
         public void Patch()
         {
             FCSAlterraHubService.PublicAPI.RegisterModPack(Mod.ModPackID, Mod.ModBundleName, Assembly.GetExecutingAssembly());
@@ -119,7 +127,7 @@ namespace FCS_ProductionSolutions
             }
 
             //Register debug commands
-            ConsoleCommandsHandler.Main.RegisterConsoleCommands(typeof(DebugCommands));
+            ConsoleCommandsHandler.RegisterConsoleCommands(typeof(DebugCommands));
 
             QuickLogger.Info($"Finished Patching");
         }

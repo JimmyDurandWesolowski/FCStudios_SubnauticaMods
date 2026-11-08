@@ -15,39 +15,35 @@ namespace FCS_AlterraHub.Model
         public bool Description { get; set; } = false;
         void Awake() => Destroy(GetComponent<LayoutElement>());
 
-#if BELOWZERO
+// The current game (2.0+) uses the unified ITooltip interface (formerly Below Zero only).
         public bool showTooltipOnDrag => true;
 
         public void GetTooltip(TooltipData tooltip)
         {
-            tooltip.prefix.Append(Tooltip);
-        }
-#else
-        public void GetTooltip(out string tooltipText, List<TooltipIcon> tooltipIcons)
-        {
             var result = RequestPermission?.Invoke() ?? false;
-            
+            if (!result) return;
+
             if (ToolTipStringDelegate != null)
             {
-                Tooltip = ToolTipStringDelegate?.Invoke();
+                Tooltip = ToolTipStringDelegate.Invoke();
             }
 
-            if(TechType != TechType.None)
+            if (TechType != TechType.None)
             {
                 if (Description)
                 {
-                    Tooltip = InventoryItemView(TechType);
+                    tooltip.prefix.Append(InventoryItemView(TechType));
                 }
                 else
                 {
                     bool locked = !CrafterLogic.IsCraftRecipeUnlocked(TechType);
-                    TooltipFactory.BuildTech(TechType, locked, out Tooltip, tooltipIcons);
+                    TooltipFactory.BuildTech(TechType, locked, tooltip);
                 }
+                return;
             }
 
-            tooltipText = result ? Tooltip : string.Empty;
+            tooltip.prefix.Append(Tooltip);
         }
-#endif
 
         public static string InventoryItemView(TechType techType)
         {

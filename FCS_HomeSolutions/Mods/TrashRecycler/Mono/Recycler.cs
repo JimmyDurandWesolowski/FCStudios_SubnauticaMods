@@ -1,4 +1,5 @@
 ﻿using System;
+using FCS_AlterraHub.Compat;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,8 +8,8 @@ using FCS_AlterraHub.Mono;
 using FCS_HomeSolutions.Configuration;
 using FCS_HomeSolutions.Mods.TrashRecycler.Model;
 using FCSCommon.Utilities;
-using SMLHelper.V2.Crafting;
-using SMLHelper.V2.Handlers;
+using Nautilus.Crafting;
+using Nautilus.Handlers;
 using UnityEngine;
 
 namespace FCS_HomeSolutions.Mods.TrashRecycler.Mono
@@ -40,7 +41,7 @@ namespace FCS_HomeSolutions.Mods.TrashRecycler.Mono
         internal void AddItem(InventoryItem item)
         {
 
-            var data = CraftDataHandler.GetTechData(item.item.GetTechType());
+            var data = CraftDataHandler.GetRecipeData(item.item.GetTechType());
 
             if(data != null && data.linkedItemCount > 0)
             {
@@ -125,7 +126,7 @@ namespace FCS_HomeSolutions.Mods.TrashRecycler.Mono
                 if (component)
                 {
                     GameObject battery = component
-#if SUBNAUTICA
+#if SUBNAUTICA_LEGACY // pre-2.0 API; 2.0+ shares the Below Zero API below
                         .GetBattery();
 #else
                         .GetBatteryGameObject();

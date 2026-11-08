@@ -1,0 +1,51 @@
+<Project>
+  <!--
+    Shared build settings for the Nautilus port of the FCStudios mods.
+    Builds against the real game install; override on the command line if needed:
+      dotnet build -p:GameDir=/path/to/Subnautica
+  -->
+  <PropertyGroup>
+    <GameDir Condition="'$(GameDir)' == ''">$(HOME)/.local/share/Steam/steamapps/common/Subnautica</GameDir>
+    <ManagedDir>$(GameDir)/Subnautica_Data/Managed</ManagedDir>
+    <BepInExDir>$(GameDir)/BepInEx</BepInExDir>
+    <NautilusDll>$(BepInExDir)/plugins/Nautilus/Nautilus.dll</NautilusDll>
+
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Optimize>true</Optimize>
+    <DebugType>portable</DebugType>
+    <DefineConstants>$(DefineConstants);SUBNAUTICA;SUBNAUTICA_EXP</DefineConstants>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <!-- The original code base predates nullable reference types and has many benign warnings. -->
+    <NoWarn>$(NoWarn);CS0108;CS0114;CS0162;CS0168;CS0169;CS0219;CS0414;CS0618;CS0649;CS0672;CS1998;CS4014;CS8321</NoWarn>
+    <OutputPath>$(MSBuildThisFileDirectory)build/$(MSBuildProjectName)/</OutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net472" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The original project publicized the game assemblies with NStrip; do the same. -->
+    <Reference Include="$(ManagedDir)/Assembly-CSharp.dll" Publicize="true" Private="false" />
+    <Reference Include="$(ManagedDir)/Assembly-CSharp-firstpass.dll" Publicize="true" Private="false" />
+    <Reference Include="$(ManagedDir)/UnityEngine*.dll" Private="false" />
+    <Reference Include="$(ManagedDir)/Unity.TextMeshPro.dll" Private="false" />
+    <Reference Include="$(ManagedDir)/Unity.Addressables.dll" Private="false" />
+    <Reference Include="$(ManagedDir)/Unity.ResourceManager.dll" Private="false" />
+    <Reference Include="$(ManagedDir)/FMODUnity.dll" Private="false" />
+    <Reference Include="$(ManagedDir)/Newtonsoft.Json.dll" Private="false" />
+    <Reference Include="$(ManagedDir)/Sentry.dll" Private="false" />
+    <Reference Include="$(ManagedDir)/Unity.InputSystem.dll" Private="false" />
+    <Reference Include="$(ManagedDir)/LitJson.dll" Private="false" />
+    <Reference Include="$(ManagedDir)/SpriteAssetExtensions.Runtime.dll" Private="false" />
+    <Reference Include="$(BepInExDir)/core/BepInEx.dll" Private="false" />
+    <Reference Include="$(BepInExDir)/core/0Harmony.dll" Private="false" />
+    <Reference Include="$(NautilusDll)" Private="false" />
+  </ItemGroup>
+</Project>

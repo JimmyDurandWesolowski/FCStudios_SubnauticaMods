@@ -10,7 +10,7 @@ using FCS_HomeSolutions.Configuration;
 using FCS_HomeSolutions.Structs;
 using FCSCommon.Utilities;
 using FMOD;
-using SMLHelper.V2.Utility;
+using Nautilus.Utility;
 using UnityEngine;
 using UnityEngine.UI;
 using Random = System.Random;
@@ -231,7 +231,7 @@ namespace FCS_HomeSolutions.Mods.PeeperLoungeBar.Mono
                 AudioTrack.setPaused(WorldHelpers.CheckIfPaused());
             }
 
-            if (WorldHelpers.CheckIfInRange(Player.main.gameObject, gameObject, 5) && !uGUI.isLoading)
+            if (WorldHelpers.CheckIfInRange(Player.main.gameObject, gameObject, 5) && !WaitScreen.IsWaiting /* uGUI.isLoading was removed in 2.0 */)
             {
                 _sc.enabled = false;
                 Vector3 eulerAngles = Quaternion
@@ -317,11 +317,11 @@ namespace FCS_HomeSolutions.Mods.PeeperLoungeBar.Mono
             {
                 var clip = FindAudioClip(trackName);
                 Subtitles
-#if SUBNAUTICA
+#if SUBNAUTICA_LEGACY // Subtitles.Add is static in 2.0+
                     .main
 #endif
                     .Add(clip.Message, null);
-                AudioTrack = AudioUtils.PlaySound(clip.Sound, SoundChannel.Master);
+                AudioTrack = FcsAudio.PlaySound(clip.Sound, SoundChannel.Master);
             }
         }
 
@@ -339,7 +339,7 @@ namespace FCS_HomeSolutions.Mods.PeeperLoungeBar.Mono
 
                     IsInitialized = true;
 
-                    if (!_introHasBeenPlayed && !uGUI.isLoading)
+                    if (!_introHasBeenPlayed && !WaitScreen.IsWaiting /* uGUI.isLoading was removed in 2.0 */)
                     {
                         if (!FCSAlterraHubService.PublicAPI.GetGamePlaySettings().ConditionMet("PLBIntroPlayed"))
                         {

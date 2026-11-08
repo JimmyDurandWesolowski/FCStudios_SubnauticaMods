@@ -14,13 +14,13 @@ using FCS_AlterraHub.Registration;
 using FCS_AlterraHub.Systems;
 using FCSCommon.Utilities;
 using FMOD;
-using SMLHelper.V2.Crafting;
-using SMLHelper.V2.Utility;
+using Nautilus.Crafting;
+using Nautilus.Utility;
 using UnityEngine;
 using Object = UnityEngine.Object;
 using UWE;
 #if SUBNAUTICA_STABLE
-using Oculus.Newtonsoft.Json;
+using Newtonsoft.Json;
 #else
 using Newtonsoft.Json;
 #endif
@@ -80,7 +80,7 @@ namespace FCS_AlterraHub.Configuration
         internal static Action<List<KnownDevice>> OnDevicesDataLoaded { get; set; }
 
 #if SUBNAUTICA
-        internal static TechData AlterraHubDepotIngredients => new()
+        internal static RecipeData AlterraHubDepotIngredients => new()
 #elif BELOWZERO
                 internal static RecipeData AlterraHubDepotIngredients => new RecipeData
 #endif

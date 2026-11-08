@@ -263,3 +263,10 @@ __pycache__/
 
 [Dd]ependencies
 [Dd]ependancies
+
+# Nautilus port build outputs (see package.sh)
+build/
+release/
+obj/
+bin/
+*.csproj.legacy

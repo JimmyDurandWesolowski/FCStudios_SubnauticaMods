@@ -11,9 +11,9 @@ using FCS_EnergySolutions.Mods.AlterraGen.Enumerators;
  using FCS_EnergySolutions.Mods.TelepowerPylon.Model;
  using FCSCommon.Utilities;
 using HarmonyLib;
-using SMLHelper.V2.Crafting;
- using SMLHelper.V2.Json.ExtensionMethods;
- using SMLHelper.V2.Utility;
+using Nautilus.Crafting;
+ using Nautilus.Json.ExtensionMethods;
+ using Nautilus.Utility;
 using UnityEngine;
 
 namespace FCS_EnergySolutions.Configuration
@@ -109,7 +109,7 @@ namespace FCS_EnergySolutions.Configuration
 
 
 #if SUBNAUTICA
-        internal static TechData AlterraGenIngredients => new TechData
+        internal static RecipeData AlterraGenIngredients => new RecipeData
 #elif BELOWZERO
                 internal static RecipeData AlterraGenIngredients => new RecipeData
 #endif

@@ -8,7 +8,7 @@ using FCS_AlterraHub.Mono;
 using FCS_AlterraHub.Objects;
 using FCS_AlterraHub.Systems;
 #if SUBNAUTICA_STABLE
-using Oculus.Newtonsoft.Json;
+using Newtonsoft.Json;
 #else
 using Newtonsoft.Json;
 #endif

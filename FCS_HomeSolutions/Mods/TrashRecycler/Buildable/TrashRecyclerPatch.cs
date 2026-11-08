@@ -10,18 +10,16 @@ using FCS_HomeSolutions.Buildables;
 using FCS_HomeSolutions.Configuration;
 using FCS_HomeSolutions.Mods.TrashRecycler.Mono;
 using FCSCommon.Utilities;
-using SMLHelper.V2.Crafting;
-using SMLHelper.V2.Utility;
+using Nautilus.Crafting;
+using Nautilus.Utility;
 using UnityEngine;
 #if SUBNAUTICA
-using RecipeData = SMLHelper.V2.Crafting.TechData;
-using Sprite = Atlas.Sprite;
 #endif
 
 
 namespace FCS_HomeSolutions.Mods.TrashRecycler.Buildable
 {
-    internal class TrashRecyclerPatch : SMLHelper.V2.Assets.Buildable
+    internal class TrashRecyclerPatch : global::FCS_AlterraHub.Compat.Buildable
     {
         private readonly GameObject _prefab;
         public override TechGroup GroupForPDA => TechGroup.ExteriorModules;

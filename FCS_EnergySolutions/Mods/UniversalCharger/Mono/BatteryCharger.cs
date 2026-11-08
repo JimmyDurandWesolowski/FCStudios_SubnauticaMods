@@ -34,7 +34,8 @@ namespace FCS_EnergySolutions.Mods.UniversalCharger.Mono
             this.ui = _mono.GetUI();
             this.uiPowered = GameObjectHelpers.FindGameObject(_mono.gameObject, "Powered");
             this.uiUnpowered = GameObjectHelpers.FindGameObject(_mono.gameObject, "UnPowered");
-            this.uiUnpoweredText = uiUnpowered.GetComponentInChildren<Text>();
+            // 2.0+: Charger UI texts are TextMeshPro.
+            this.uiUnpoweredText = uiUnpowered.GetComponentInChildren<Text>().ReplaceWithTmp();
 
             if (this.slotDefinitions == null)
             {
@@ -59,7 +60,7 @@ namespace FCS_EnergySolutions.Mods.UniversalCharger.Mono
                     {
                         id = slotName,
                         bar = _uiBatteries[index].FindChild("BatteryFill").GetComponent<Image>(),
-                        text = _uiBatteries[index].GetComponentInChildren<Text>()
+                        text = _uiBatteries[index].GetComponentInChildren<Text>().ReplaceWithTmp()
                     });
                 }
 

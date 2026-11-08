@@ -79,7 +79,8 @@ namespace FCS_ProductionSolutions.Mods.AutoCrafter.Mono
 
         private void ShowItemOnBelt()
         {
-            if (_beltItems.TryDequeue(out var result))
+            // Queue.TryDequeue is not available on .NET Framework 4.7.2.
+            if (_beltItems.Count > 0 && _beltItems.Dequeue() is var result)
             {
                 Crafter.CrafterBelt.SpawnBeltItem(result);
             }

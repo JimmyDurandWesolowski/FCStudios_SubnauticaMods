@@ -6,16 +6,15 @@ using FCS_AlterraHub.Registration;
 using FCS_StorageSolutions.Configuration;
 using FCS_StorageSolutions.Mods.DataStorageSolutions.Mono.Server;
 using FCSCommon.Utilities;
-using SMLHelper.V2.Utility;
+using Nautilus.Utility;
 using UnityEngine;
 #if SUBNAUTICA
-using Sprite = Atlas.Sprite;
 #endif
 
 
 namespace FCS_StorageSolutions.Mods.DataStorageSolutions.Spawnable
 {
-    internal class DSSServerSpawnable : SMLHelper.V2.Assets.Spawnable
+    internal class DSSServerSpawnable : global::FCS_AlterraHub.Compat.Spawnable
     {
         public override string AssetsFolder => Mod.GetAssetFolder();
 

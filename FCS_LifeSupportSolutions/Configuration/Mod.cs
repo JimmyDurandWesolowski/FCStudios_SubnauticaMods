@@ -7,8 +7,8 @@ using FCS_AlterraHub.Model.Utilities;
 using FCS_AlterraHub.Mono;
 using FCS_AlterraHub.Registration;
 using FCSCommon.Utilities;
-using SMLHelper.V2.Crafting;
-using SMLHelper.V2.Utility;
+using Nautilus.Crafting;
+using Nautilus.Utility;
 using UnityEngine;
 
 namespace FCS_LifeSupportSolutions.Configuration
@@ -57,7 +57,7 @@ namespace FCS_LifeSupportSolutions.Configuration
 
 
 #if SUBNAUTICA
-        internal static TechData EnergyPillVendingMachineIngredients => new TechData
+        internal static RecipeData EnergyPillVendingMachineIngredients => new RecipeData
 #elif BELOWZERO
                 internal static RecipeData EnergyPillVendingMachineIngredients => new RecipeData
 #endif
@@ -70,7 +70,7 @@ namespace FCS_LifeSupportSolutions.Configuration
         };
 
 #if SUBNAUTICA
-        internal static TechData MiniMedBayIngredients => new TechData
+        internal static RecipeData MiniMedBayIngredients => new RecipeData
 #elif BELOWZERO
                 internal static RecipeData MiniMedBayIngredients => new RecipeData
 #endif
@@ -84,7 +84,7 @@ namespace FCS_LifeSupportSolutions.Configuration
 
 
 #if SUBNAUTICA
-        internal static TechData BaseOxygenTankIngredients => new TechData
+        internal static RecipeData BaseOxygenTankIngredients => new RecipeData
 #elif BELOWZERO
                 internal static RecipeData BaseOxygenTankIngredients => new RecipeData
 #endif
@@ -100,7 +100,7 @@ namespace FCS_LifeSupportSolutions.Configuration
         };
 
 #if SUBNAUTICA
-        internal static TechData BaseUtilityUnitIngredients => new TechData
+        internal static RecipeData BaseUtilityUnitIngredients => new RecipeData
 #elif BELOWZERO
                 internal static RecipeData BaseUtilityUnitIngredients => new RecipeData
 #endif

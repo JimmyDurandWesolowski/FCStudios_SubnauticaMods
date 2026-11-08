@@ -10,15 +10,13 @@ using FCS_HomeSolutions.Spawnables;
 using FCS_HomeSolutions.Structs;
 using FCSCommon.Utilities;
 #if SUBNAUTICA_STABLE
-using Oculus.Newtonsoft.Json;
+using Newtonsoft.Json;
 #else
 using Newtonsoft.Json;
 #endif
-using SMLHelper.V2.Utility;
+using Nautilus.Utility;
 using UnityEngine;
 #if SUBNAUTICA
-using Sprite = Atlas.Sprite;
-
 #endif
 
 namespace FCS_HomeSolutions.Mods.PeeperLoungeBar.Buildable

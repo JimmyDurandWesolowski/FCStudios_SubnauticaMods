@@ -1,9 +1,8 @@
 ﻿using FCSCommon.Utilities;
-using SMLHelper.V2.Crafting;
-using SMLHelper.V2.Handlers;
+using Nautilus.Crafting;
+using Nautilus.Handlers;
 using UnityEngine;
 #if SUBNAUTICA
-using RecipeData = SMLHelper.V2.Crafting.TechData;
 #endif
 
 namespace FCS_AlterraHub.Helpers
@@ -58,8 +57,8 @@ namespace FCS_AlterraHub.Helpers
         /// <param name="techType"></param>
         public static bool ConsumeIngredientsFor(ItemsContainer container, TechType techType)
         {
-            var techData = CraftDataHandler.GetTechData(techType);
-            QuickLogger.Debug($"TechData: {techData?.ingredientCount} | {Language.main.Get(techType)}", true);
+            var techData = CraftDataHandler.GetRecipeData(techType);
+            QuickLogger.Debug($"RecipeData: {techData?.ingredientCount} | {Language.main.Get(techType)}", true);
 
             var result = CheckIfAllIngredientsAreAvailable(container, techData);
             

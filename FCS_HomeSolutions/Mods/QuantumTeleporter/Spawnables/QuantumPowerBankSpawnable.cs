@@ -15,11 +15,10 @@ using FCS_HomeSolutions.Mods.QuantumTeleporter.Enumerators;
 using FCS_HomeSolutions.Mods.QuantumTeleporter.Interface;
 using FCS_HomeSolutions.Mods.QuantumTeleporter.Mono;
 using FCSCommon.Utilities;
-using SMLHelper.V2.Assets;
-using SMLHelper.V2.Utility;
+using FCS_AlterraHub.Compat;
+using Nautilus.Utility;
 using UnityEngine;
 #if SUBNAUTICA
-using Sprite = Atlas.Sprite;
 #endif
 
 namespace FCS_HomeSolutions.Mods.QuantumTeleporter.Spawnables
@@ -35,10 +34,10 @@ namespace FCS_HomeSolutions.Mods.QuantumTeleporter.Spawnables
             OnFinishedPatching += () =>
             {
                 // Add the new TechType to Hand Equipment type.
-                SMLHelper.V2.Handlers.CraftDataHandler.SetEquipmentType(this.TechType, EquipmentType.Hand);
+                Nautilus.Handlers.CraftDataHandler.SetEquipmentType(this.TechType, EquipmentType.Hand);
 
                 // Set quick slot type.
-                SMLHelper.V2.Handlers.CraftDataHandler.SetQuickSlotType(this.TechType, QuickSlotType.Selectable);
+                Nautilus.Handlers.CraftDataHandler.SetQuickSlotType(this.TechType, QuickSlotType.Selectable);
                 
                 PatchedTechType = TechType;
 

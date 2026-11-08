@@ -3,8 +3,8 @@ using FCS_AlterraHub.Configuration;
 using FCS_AlterraHub.Helpers;
 using FCS_AlterraHub.Managers;
 using FCS_AlterraHub.Mods.AlterraHubFabricatorBuilding.Mono;
-using SMLHelper.V2.Assets;
-using SMLHelper.V2.Handlers;
+using FCS_AlterraHub.Compat;
+using Nautilus.Handlers;
 using UnityEngine;
 using UWE;
 

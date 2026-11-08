@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using System.Linq;
 using FCS_AlterraHub.Extensions;
-using SMLHelper.V2.Json;
-using SMLHelper.V2.Options.Attributes;
+using Nautilus.Json;
+using Nautilus.Options.Attributes;
 using FCSCommon.Utilities;
-using SMLHelper.V2.Options;
+using Nautilus.Options;
 #if SUBNAUTICA_STABLE
-using Oculus.Newtonsoft.Json;
+using Newtonsoft.Json;
 #else
 using Newtonsoft.Json;
 #endif

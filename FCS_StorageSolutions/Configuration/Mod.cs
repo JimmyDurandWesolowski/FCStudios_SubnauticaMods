@@ -11,8 +11,8 @@ using FCS_StorageSolutions.Mods.DataStorageSolutions.Mono.Server;
 using FCS_StorageSolutions.Mods.DataStorageSolutions.Mono.Transceiver;
 using FCS_StorageSolutions.Mods.DataStorageSolutions.Spawnable;
 using FCSCommon.Utilities;
-using SMLHelper.V2.Crafting;
-using SMLHelper.V2.Utility;
+using Nautilus.Crafting;
+using Nautilus.Utility;
 using UnityEngine;
 
 namespace FCS_StorageSolutions.Configuration
@@ -99,7 +99,7 @@ namespace FCS_StorageSolutions.Configuration
         internal const string ModDescription = "";
 
 #if SUBNAUTICA
-        internal static TechData DSSFloorServerRackIngredients => new TechData
+        internal static RecipeData DSSFloorServerRackIngredients => new RecipeData
 #elif BELOWZERO
                 internal static RecipeData DSSFloorServerRackIngredients => new RecipeData
 #endif
@@ -112,7 +112,7 @@ namespace FCS_StorageSolutions.Configuration
         };
 
 #if SUBNAUTICA
-        internal static TechData DSSAntennaIngredients => new TechData
+        internal static RecipeData DSSAntennaIngredients => new RecipeData
 #elif BELOWZERO
                 internal static RecipeData DSSAntennaIngredients => new RecipeData
 #endif
@@ -125,7 +125,7 @@ namespace FCS_StorageSolutions.Configuration
         };
 
 #if SUBNAUTICA
-        internal static TechData DSSTerminalIngredients => new TechData
+        internal static RecipeData DSSTerminalIngredients => new RecipeData
 #elif BELOWZERO
                 internal static RecipeData DSSTerminalIngredients => new RecipeData
 #endif
@@ -138,7 +138,7 @@ namespace FCS_StorageSolutions.Configuration
         };
 
 #if SUBNAUTICA
-        internal static TechData DSSItemDisplayIngredients => new TechData
+        internal static RecipeData DSSItemDisplayIngredients => new RecipeData
 #elif BELOWZERO
                 internal static RecipeData DSSItemDisplayIngredients => new RecipeData
 #endif
@@ -151,7 +151,7 @@ namespace FCS_StorageSolutions.Configuration
         };
 
 #if SUBNAUTICA
-        internal static TechData DSSFormattingStationIngredients => new TechData
+        internal static RecipeData DSSFormattingStationIngredients => new RecipeData
 #elif BELOWZERO
                 internal static RecipeData DSSFormattingStationIngredients => new RecipeData
 #endif
@@ -164,7 +164,7 @@ namespace FCS_StorageSolutions.Configuration
         };
 
 #if SUBNAUTICA
-        internal static TechData ItemTransferUnitIngredients => new TechData
+        internal static RecipeData ItemTransferUnitIngredients => new RecipeData
 #elif BELOWZERO
                 internal static RecipeData ItemTransferUnitIngredients => new RecipeData
 #endif
@@ -177,7 +177,7 @@ namespace FCS_StorageSolutions.Configuration
         };
 
 #if SUBNAUTICA
-        internal static TechData AlterraStorageIngredients => new TechData
+        internal static RecipeData AlterraStorageIngredients => new RecipeData
 #elif BELOWZERO
                 internal static RecipeData AlterraStorageIngredients => new RecipeData
 #endif
@@ -190,7 +190,7 @@ namespace FCS_StorageSolutions.Configuration
         };
 
 #if SUBNAUTICA
-        internal static TechData DSSWallServerRackIngredients => new TechData
+        internal static RecipeData DSSWallServerRackIngredients => new RecipeData
 #elif BELOWZERO
                 internal static RecipeData DSSWallServerRackIngredients => new RecipeData
 #endif

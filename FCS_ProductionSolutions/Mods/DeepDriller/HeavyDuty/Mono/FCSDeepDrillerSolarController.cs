@@ -8,9 +8,9 @@
         {
             HandReticle main = HandReticle.main;
             main.SetIcon(HandReticle.IconType.Default);
-#if SUBNAUTICA
+#if SUBNAUTICA_LEGACY // pre-2.0 API; 2.0+ shares the Below Zero API below
             main.SetInteractText(_mono.DeepDrillerPowerManager.GetSolarPowerData(), false, HandReticle.Hand.None);
-#elif BELOWZERO
+#else
             main.SetText(HandReticle.TextType.Hand, _mono.DeepDrillerPowerManager.GetSolarPowerData(), false);
 #endif
         }

@@ -8,7 +8,7 @@ using FCS_AlterraHub.Mods.OreConsumer.Buildable;
 using FCS_AlterraHub.Mono;
 using FCS_AlterraHub.Systems;
 using FCSCommon.Utilities;
-using SMLHelper.V2.Commands;
+using Nautilus.Commands;
 using UWE;
 
 namespace FCS_AlterraHub.Configuration

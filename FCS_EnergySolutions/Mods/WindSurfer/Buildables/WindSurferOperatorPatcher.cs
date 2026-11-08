@@ -14,14 +14,11 @@ using FCS_EnergySolutions.Configuration;
 using FCS_EnergySolutions.Mods.TelepowerPylon.Model;
 using FCS_EnergySolutions.Mods.WindSurfer.Mono;
 using FCSCommon.Utilities;
-using SMLHelper.V2.Assets;
-using SMLHelper.V2.Crafting;
-using SMLHelper.V2.Utility;
+using FCS_AlterraHub.Compat;
+using Nautilus.Crafting;
+using Nautilus.Utility;
 using UnityEngine;
 #if SUBNAUTICA
-using RecipeData = SMLHelper.V2.Crafting.TechData;
-using Sprite = Atlas.Sprite;
-
 #endif
 
 namespace FCS_EnergySolutions.Mods.WindSurfer.Buildables

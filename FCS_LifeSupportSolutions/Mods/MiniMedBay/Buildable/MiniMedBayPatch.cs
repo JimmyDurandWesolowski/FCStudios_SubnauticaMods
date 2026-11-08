@@ -9,17 +9,15 @@ using FCS_LifeSupportSolutions.Buildable;
 using FCS_LifeSupportSolutions.Configuration;
 using FCS_LifeSupportSolutions.Mods.MiniMedBay.mono;
 using FCSCommon.Utilities;
-using SMLHelper.V2.Crafting;
-using SMLHelper.V2.Utility;
+using Nautilus.Crafting;
+using Nautilus.Utility;
 using UnityEngine;
 #if SUBNAUTICA
-using RecipeData = SMLHelper.V2.Crafting.TechData;
-using Sprite = Atlas.Sprite;
 #endif
 
 namespace FCS_LifeSupportSolutions.Mods.MiniMedBay.Buildable
 {
-    internal class MiniMedBayPatcher : SMLHelper.V2.Assets.Buildable
+    internal class MiniMedBayPatcher : global::FCS_AlterraHub.Compat.Buildable
     {
         public override TechGroup GroupForPDA => TechGroup.InteriorModules;
         public override TechCategory CategoryForPDA => TechCategory.InteriorModule;

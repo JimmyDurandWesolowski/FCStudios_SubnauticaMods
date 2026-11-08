@@ -15,9 +15,9 @@ using FCS_EnergySolutions.Mods.UniversalCharger.Buildable;
 using FCS_EnergySolutions.Mods.WindSurfer.Buildables;
 using FCS_EnergySolutions.Spawnables;
 using HarmonyLib;
-using QModManager.API.ModLoading;
-using SMLHelper.V2.Handlers;
-using SMLHelper.V2.Utility;
+using BepInEx;
+using Nautilus.Handlers;
+using Nautilus.Utility;
 using UnityEngine;
 
 namespace FCS_EnergySolutions
@@ -28,13 +28,20 @@ namespace FCS_EnergySolutions
      * make sure all build settings line up with the correct engine.
      */
 
-    [QModCore]
-    public class QPatch
+    [BepInPlugin("FCSEnergySolutions", "FCS Energy Solutions", "1.0.2.1")]
+    [BepInDependency("com.snmodding.nautilus")]
+    [BepInDependency("FCSAlterraHub")]
+    public class QPatch : BaseUnityPlugin
     {
-        internal string Version { get; private set; }
-        internal static Config Configuration { get; } = OptionsPanelHandler.Main.RegisterModOptions<Config>();
+        // BepInEx entry point (replaces QModManager's [QModPatch]).
+        private void Awake()
+        {
+            Patch();
+        }
 
-        [QModPatch]
+
+        internal string Version { get; private set; }
+        internal static Config Configuration { get; } = OptionsPanelHandler.RegisterModOptions<Config>();
         public void Patch()
         {
             FCSAlterraHubService.PublicAPI.RegisterModPack(Mod.ModPackID, Mod.ModBundleName, Assembly.GetExecutingAssembly());
@@ -128,7 +135,7 @@ namespace FCS_EnergySolutions
             }
 
             //Register debug commands
-            ConsoleCommandsHandler.Main.RegisterConsoleCommands(typeof(DebugCommands));
+            ConsoleCommandsHandler.RegisterConsoleCommands(typeof(DebugCommands));
 
             //Harmony
             var harmony = new Harmony("com.energrysolutions.fcstudios");

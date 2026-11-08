@@ -8,7 +8,7 @@ namespace FCS_HomeSolutions.Mods.QuantumTeleporter.Patches
     {
         private static TechType _powerBankTechType;
 
-#if SUBNAUTICA
+#if SUBNAUTICA_LEGACY // pre-2.0 API; 2.0+ shares the Below Zero API below
         public static void GetToolTip(InventoryItem item, ref string __result)
         {
 

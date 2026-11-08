@@ -15,8 +15,8 @@ using FCS_AlterraHub.Patches;
 using FCS_AlterraHub.Registration;
 using FCS_AlterraHub.Structs;
 using FCSCommon.Utilities;
-using SMLHelper.V2.Crafting;
-using SMLHelper.V2.Handlers;
+using Nautilus.Crafting;
+using Nautilus.Handlers;
 using UnityEngine;
 using UWE;
 using Math = System.Math;
@@ -1192,7 +1192,7 @@ namespace FCS_AlterraHub.Mono
             var validServers = new List<ISlotController>();
 
 #if SUBNAUTICA
-            var techDataResult = CraftData.cookedCreatureList.ContainsValue(techType) || WorldHelpers.Eatables.Contains(techType);
+            var techDataResult = FcsGameData.CookedCreatureList.ContainsValue(techType) || WorldHelpers.Eatables.Contains(techType);
 #else
             var techDataResult = WorldHelpers.Eatables.Contains(techType);
 #endif
@@ -1408,8 +1408,8 @@ namespace FCS_AlterraHub.Mono
 
         public bool HasIngredientsFor(TechType techType)
         {
-            var techData = CraftDataHandler.GetTechData(techType);
-            //QuickLogger.Debug($"TechData: {techData?.ingredientCount}",true);
+            var techData = CraftDataHandler.GetRecipeData(techType);
+            //QuickLogger.Debug($"RecipeData: {techData?.ingredientCount}",true);
 
 
             if (techData != null)
@@ -1429,8 +1429,8 @@ namespace FCS_AlterraHub.Mono
 
         public void ConsumeIngredientsFor(TechType techType)
         {
-            var techData = CraftDataHandler.GetTechData(techType);
-            QuickLogger.Debug($"TechData: {techData?.ingredientCount} | {Language.main.Get(techType)}", true);
+            var techData = CraftDataHandler.GetRecipeData(techType);
+            QuickLogger.Debug($"RecipeData: {techData?.ingredientCount} | {Language.main.Get(techType)}", true);
 
 
             if (techData != null)

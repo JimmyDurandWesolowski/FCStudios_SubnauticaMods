@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using FCS_AlterraHub.Registration;
 #if SUBNAUTICA_STABLE
-using Oculus.Newtonsoft.Json;
+using Newtonsoft.Json;
 #else
 using Newtonsoft.Json;
 #endif

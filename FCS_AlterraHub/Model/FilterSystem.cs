@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using FCS_AlterraHub.Configuration;
 #if SUBNAUTICA_STABLE
-using Oculus.Newtonsoft.Json;
+using Newtonsoft.Json;
 #else
 using Newtonsoft.Json;
 #endif

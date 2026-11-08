@@ -18,7 +18,7 @@ using FCS_AlterraHub.Structs;
 using FCS_AlterraHub.Systems;
 using FCSCommon.Utilities;
 using FMOD;
-using SMLHelper.V2.Utility;
+using Nautilus.Utility;
 using UnityEngine;
 using UnityEngine.UI;
 using PDAPages = FCS_AlterraHub.Mods.FCSPDA.Enums.PDAPages;
@@ -430,9 +430,10 @@ namespace FCS_AlterraHub.Mods.FCSPDA.Mono
 
 #if SUBNAUTICA
             _pda.ui.soundQueue.PlayImmediately(_pda.ui.soundOpen);
-            if (_pda.screen.activeSelf)
+            // 2.0+: the PDA screen is created lazily by PDA.ui (was PDA.screen).
+            if (_pda.ui.gameObject.activeSelf)
             {
-                _pda.screen.SetActive(false);
+                _pda.ui.gameObject.SetActive(false);
             }
 #else
 #endif
@@ -585,7 +586,7 @@ namespace FCS_AlterraHub.Mods.FCSPDA.Mono
             if (PdaCanvas == null)
             {
 #if SUBNAUTICA
-                PdaCanvas = PDAObj?.GetComponent<PDA>()?.screen?.gameObject?.GetComponent<Canvas>();
+                PdaCanvas = PDAObj?.GetComponent<PDA>()?.ui?.gameObject?.GetComponent<Canvas>();
 #else
 #endif
                 Player main = Player.main;
@@ -667,7 +668,7 @@ namespace FCS_AlterraHub.Mods.FCSPDA.Mono
                 for (int i = 0; i < cartItem.ReturnAmount; i++)
                 {
 #if SUBNAUTICA
-                    items.Add(CraftData.GetItemSize(cartItem.TechType));
+                    items.Add(TechData.GetItemSize(cartItem.TechType));
 #else
                     items.Add(TechData.GetItemSize(cartItem.TechType));
 #endif

@@ -1,4 +1,5 @@
 ﻿using System;
+using FCS_AlterraHub.Compat;
 using System.IO;
 using System.Reflection;
 using FCS_AlterraHub.API;
@@ -19,9 +20,9 @@ using FCS_AlterraHub.Systems;
 using FCSCommon.Utilities;
 using FMOD;
 using HarmonyLib;
-using QModManager.API.ModLoading;
-using SMLHelper.V2.Handlers;
-using SMLHelper.V2.Utility;
+using BepInEx;
+using Nautilus.Handlers;
+using Nautilus.Utility;
 using UnityEngine;
 
 namespace FCS_AlterraHub
@@ -30,15 +31,21 @@ namespace FCS_AlterraHub
      * AlterraHub is a mod that allows you to purchase or craft FCStudios object in the Subnautica world.
      * This mod acts as a hub for the base and also allows other mods to connect to one another
      */
-    [QModCore]
-    public class QPatch
+    [BepInPlugin("FCSAlterraHub", "FCS Alterra Hub", "1.0.1.91")]
+    [BepInDependency("com.snmodding.nautilus")]
+    public class QPatch : BaseUnityPlugin
     {
+        // BepInEx entry point (replaces QModManager's [QModPatch]).
+        private void Awake()
+        {
+            Patch();
+        }
+
+
         internal static FMODAsset BoxOpenSoundAsset;
         private static string PdaEntryMessage => $"Please open your AlterraHub PDA to read this data entry ({Configuration.FCSPDAKeyCode}). Make sure you have completed the Alterra Hub Station mission to do so.";
-        public static Config Configuration { get;} = OptionsPanelHandler.Main.RegisterModOptions<Config>();
+        public static Config Configuration { get;} = OptionsPanelHandler.RegisterModOptions<Config>();
         public static AssetBundle GlobalBundle { get; set; }
-
-        [QModPatch]
         public static void Patch()
         {
             FCSAlterraHubService.PublicAPI.RegisterModPack(Mod.ModPackID, Mod.AssetBundleName, Assembly.GetExecutingAssembly());
@@ -101,9 +108,9 @@ namespace FCS_AlterraHub
                 harmony.Patch(pingOriginal, pingPrefix);
             }
 
-            FCSAlterraHubService.PublicAPI.FcsUnlockTechType = TechTypeHandler.Main.AddTechType("FCSUnlocker", "FCS Access Key", "TechType to unlock FCSItems", false);
+            FCSAlterraHubService.PublicAPI.FcsUnlockTechType = TechTypeHandler.AddTechType("FCSUnlocker", "FCS Access Key", "TechType to unlock FCSItems", false);
             //Register debug commands
-            ConsoleCommandsHandler.Main.RegisterConsoleCommands(typeof(DebugCommands));
+            ConsoleCommandsHandler.RegisterConsoleCommands(typeof(DebugCommands));
 
             AlterraHub.AdditionalPatching();
 

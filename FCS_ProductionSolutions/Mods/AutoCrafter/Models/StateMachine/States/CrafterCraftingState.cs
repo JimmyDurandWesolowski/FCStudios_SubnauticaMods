@@ -6,9 +6,9 @@ using FCS_AlterraHub.Mono;
 using FCS_ProductionSolutions.Mods.AutoCrafter.Helpers;
 using FCS_ProductionSolutions.Mods.AutoCrafter.Patches;
 using FCSCommon.Utilities;
-using SMLHelper.V2.Handlers;
+using Nautilus.Handlers;
 #if SUBNAUTICA_STABLE
-using Oculus.Newtonsoft.Json;
+using Newtonsoft.Json;
 #else
 using Newtonsoft.Json;
 using UWE;
@@ -332,7 +332,7 @@ namespace FCS_ProductionSolutions.Mods.AutoCrafter.Models.StateMachine.States
                 return false;
             }
 
-            var techData = CraftDataHandler.GetTechData(techType);
+            var techData = CraftDataHandler.GetRecipeData(techType);
 
             if (techData != null)
             {
@@ -379,7 +379,7 @@ namespace FCS_ProductionSolutions.Mods.AutoCrafter.Models.StateMachine.States
                                 return false;
                             }
 
-                            var ingredientTechTypeTechData = CraftDataHandler.GetTechData(ingredientTechType);
+                            var ingredientTechTypeTechData = CraftDataHandler.GetRecipeData(ingredientTechType);
 
                             if (ingredientTechTypeTechData != null)
                             {
@@ -441,7 +441,7 @@ namespace FCS_ProductionSolutions.Mods.AutoCrafter.Models.StateMachine.States
                     return false;
                 }
 
-                var techData = CraftDataHandler.GetTechData(techType);
+                var techData = CraftDataHandler.GetRecipeData(techType);
 
                 if (techData != null)
                 {
@@ -488,7 +488,7 @@ namespace FCS_ProductionSolutions.Mods.AutoCrafter.Models.StateMachine.States
                                     return false;
                                 }
 
-                                var ingredientTechTypeTechData = CraftDataHandler.GetTechData(ingredientTechType);
+                                var ingredientTechTypeTechData = CraftDataHandler.GetRecipeData(ingredientTechType);
 
                                 if (ingredientTechTypeTechData != null)
                                 {
@@ -542,7 +542,7 @@ namespace FCS_ProductionSolutions.Mods.AutoCrafter.Models.StateMachine.States
 
         private void GetRequiredItems(TechType techType)
         {
-            var techData = CraftDataHandler.GetTechData(techType);
+            var techData = CraftDataHandler.GetRecipeData(techType);
 
             if (techData != null)
             {
@@ -563,7 +563,7 @@ namespace FCS_ProductionSolutions.Mods.AutoCrafter.Models.StateMachine.States
                         _toCraftItems.Inc(ingredient.techType, ingredient.amount);
                     }
 
-                    if (CraftDataHandler.GetTechData(ingredient.techType) != null)
+                    if (CraftDataHandler.GetRecipeData(ingredient.techType) != null)
                     {
                         GetRequiredItems(ingredient.techType);
                     }
@@ -574,7 +574,7 @@ namespace FCS_ProductionSolutions.Mods.AutoCrafter.Models.StateMachine.States
         private static bool CheckIfInvalidEquipmentType(TechType ingredientTechType)
         {
 #if SUBNAUTICA
-            EquipmentType equipmentType = CraftData.GetEquipmentType(ingredientTechType);
+            EquipmentType equipmentType = TechData.GetEquipmentType(ingredientTechType);
 #else
             EquipmentType equipmentType = TechData.GetEquipmentType(ingredientTechType);
 #endif
@@ -596,7 +596,7 @@ namespace FCS_ProductionSolutions.Mods.AutoCrafter.Models.StateMachine.States
         {
             var ingredients = new Dictionary<TechType, int>();
 
-            var data = CraftDataHandler.GetTechData(_operation.TechType);
+            var data = CraftDataHandler.GetRecipeData(_operation.TechType);
 
             if (data != null)
             {

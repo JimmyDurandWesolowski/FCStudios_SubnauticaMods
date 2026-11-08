@@ -6,12 +6,12 @@ using FCS_AlterraHub.Mono;
 using FCS_AlterraHub.Objects;
 using FCS_HomeSolutions.Mods.QuantumTeleporter.Buildable;
 using FCSCommon.Utilities;
-using SMLHelper.V2.Json;
-using SMLHelper.V2.Options;
-using SMLHelper.V2.Options.Attributes;
+using Nautilus.Json;
+using Nautilus.Options;
+using Nautilus.Options.Attributes;
 using UnityEngine;
 #if SUBNAUTICA_STABLE
-using Oculus.Newtonsoft.Json;
+using Newtonsoft.Json;
 #else
 using Newtonsoft.Json;
 #endif
@@ -65,7 +65,7 @@ namespace FCS_HomeSolutions.Configuration
         [Choice("[SeaBreeze] Game Mode", Order = 3), OnChange(nameof(ChangeGameModeEvent))]
         public FCSGameMode SeaBreezeModMode = FCSGameMode.HardCore;
 
-        private void ChangeGameModeEvent(ChoiceChangedEventArgs e)
+        private void ChangeGameModeEvent(ChoiceChangedEventArgs<string> e)
         {
             OnSeaBreezeGameModeChanged?.Invoke(e.Index);
         }

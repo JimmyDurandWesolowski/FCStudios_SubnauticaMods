@@ -118,8 +118,8 @@ namespace FCS_HomeSolutions.Mods.Stove.Mono
             {
                 _allowedTech = new HashSet<TechType>();
 
-#if SUBNAUTICA
-                foreach (var item in CraftData.cookedCreatureList)
+#if SUBNAUTICA_LEGACY // pre-2.0 API; 2.0+ shares the Below Zero API below
+                foreach (var item in FcsGameData.CookedCreatureList)
                 {
                     _allowedTech.AddIfNotPresent(item.Key);
                 }
@@ -276,9 +276,9 @@ namespace FCS_HomeSolutions.Mods.Stove.Mono
 
 #if SUBNAUTICA 
             TechType foodData = TechType.None;
-            if (CraftData.cookedCreatureList.ContainsKey(techType))
+            if (FcsGameData.CookedCreatureList.ContainsKey(techType))
             {
-                foodData = CraftData.cookedCreatureList[techType];
+                foodData = FcsGameData.CookedCreatureList[techType];
 #else
 
             var foodData = TechData.GetProcessed(techType);

@@ -12,9 +12,9 @@ using FCS_HomeSolutions.Mods.PaintTool.Mono;
 using FCS_HomeSolutions.Mods.QuantumTeleporter.Spawnables;
 using FCS_HomeSolutions.Structs;
 using FCSCommon.Utilities;
-using SMLHelper.V2.Crafting;
-using SMLHelper.V2.Handlers;
-using SMLHelper.V2.Utility;
+using Nautilus.Crafting;
+using Nautilus.Handlers;
+using Nautilus.Utility;
 using UnityEngine;
 
 namespace FCS_HomeSolutions.Configuration
@@ -161,7 +161,7 @@ namespace FCS_HomeSolutions.Configuration
             };
 
 #if SUBNAUTICA
-        internal static TechData EmptyObservationTankIngredients => new TechData
+        internal static RecipeData EmptyObservationTankIngredients => new RecipeData
 #elif BELOWZERO
         internal static RecipeData EmptyObservationTankIngredients => new RecipeData
 #endif
@@ -175,7 +175,7 @@ namespace FCS_HomeSolutions.Configuration
 
 
 #if SUBNAUTICA
-        internal static TechData MiniFountainFilterKitIngredients => new TechData
+        internal static RecipeData MiniFountainFilterKitIngredients => new RecipeData
         {
             craftAmount = 1,
             Ingredients =
@@ -207,7 +207,7 @@ namespace FCS_HomeSolutions.Configuration
 #endif
 
 #if SUBNAUTICA
-        internal static TechData CurtainIngredients => new TechData
+        internal static RecipeData CurtainIngredients => new RecipeData
 #elif BELOWZERO
         internal static RecipeData CurtainIngredients => new RecipeData
 #endif

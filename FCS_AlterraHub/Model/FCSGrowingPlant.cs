@@ -1,12 +1,14 @@
 ﻿using System;
+using System.Collections;
 using System.IO;
 using FCS_AlterraHub.Configuration;
 using FCS_AlterraHub.Helpers;
 using FCS_AlterraHub.Interfaces;
 using FCSCommon.Utilities;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 #if SUBNAUTICA_STABLE
-using Oculus.Newtonsoft.Json;
+using Newtonsoft.Json;
 #else
 using Newtonsoft.Json;
 #endif
@@ -108,10 +110,28 @@ namespace FCS_AlterraHub.Model
 
         private void SpawnGrownModel()
         {
+            // Stop Update() from requesting the spawn again; coroutines keep running while disabled.
+            base.enabled = false;
+            StartCoroutine(SpawnGrownModelAsync());
+        }
+
+        // 2.0+: grown models are Addressables and must be instantiated asynchronously
+        // (same approach as the game's GrowingPlant.SpawnGrownModelAsync).
+        private IEnumerator SpawnGrownModelAsync()
+        {
+            var task = AddressablesUtility.InstantiateAsync(grownModelPrefab.RuntimeKey as string, null,
+                growingTransform.position, growingTransform.rotation, awake: false);
+            yield return task;
+            GameObject go = task.GetResult();
+            if (go == null)
+            {
+                QuickLogger.Error($"Failed to spawn grown model for {seed?.plantTechType}");
+                yield break;
+            }
+
             try
             {
                 growingTransform.gameObject.SetActive(false);
-                GameObject go = Instantiate<GameObject>(grownModelPrefab, growingTransform.position,growingTransform.rotation);
                 SetScale(go.transform, 1f);
                 if (isPickupable)
                 {
@@ -119,9 +139,10 @@ namespace FCS_AlterraHub.Model
                     if (component != null && seed.ReplaceSeedByPlant(component))
                     {
                         go.SetActive(false);
-                        return;
+                        yield break;
                     }
                 }
+                go.SetActive(true);
                 GrownPlant grownPlant = go.AddComponent<GrownPlant>();
                 grownPlant.seed = seed;
                 grownPlant.SendMessage("OnGrown", SendMessageOptions.DontRequireReceiver);
@@ -264,7 +285,8 @@ namespace FCS_AlterraHub.Model
 
         public Transform growingTransform;
 
-        public GameObject grownModelPrefab;
+        // 2.0+: an Addressables reference (was a GameObject prefab).
+        public AssetReferenceGameObject grownModelPrefab;
 
         public Plantable seed;
 

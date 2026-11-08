@@ -5,11 +5,10 @@ using FCS_AlterraHub.Configuration;
 using FCS_AlterraHub.Helpers;
 using FCS_AlterraHub.Mods.AlterraHubFabricatorBuilding.Mono.DroneSystem;
 using FCSCommon.Utilities;
-using SMLHelper.V2.Assets;
-using SMLHelper.V2.Utility;
+using FCS_AlterraHub.Compat;
+using Nautilus.Utility;
 using UnityEngine;
 #if SUBNAUTICA
-using Sprite = Atlas.Sprite;
 #endif
 
 namespace FCS_AlterraHub.Mods.AlterraHubFabricatorBuilding.Spawnables

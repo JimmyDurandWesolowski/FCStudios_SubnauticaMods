@@ -107,7 +107,8 @@ namespace FCS_AlterraHub.Mono
         {
             if (notify)
             {
-                _inputField?.SetText(value);
+                // InputField.SetText no longer exists; assigning .text notifies listeners.
+                if (_inputField != null) _inputField.text = value;
             }
             else
             {

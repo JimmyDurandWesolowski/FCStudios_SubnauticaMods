@@ -147,7 +147,8 @@ namespace FCS_AlterraHub.Patches
         private static IEnumerator CreateFcsPda(Player player)
         {
 #if SUBNAUTICA
-            yield return new WaitUntil(() => player.pdaSpawn.spawnedObj != null);
+            // 2.0+: the PDA is part of the player prefab (Player.pda); PrefabSpawn "pdaSpawn" is gone.
+            yield return new WaitUntil(() => player.pda != null);
 #else
             yield return new WaitUntil(() => player.pda.prefabScreen != null);
 #endif
@@ -155,7 +156,7 @@ namespace FCS_AlterraHub.Patches
             QuickLogger.Debug("Creating FCS PDA");
 
 #if SUBNAUTICA
-            defPDA = player.pdaSpawn.spawnedObj;
+            defPDA = player.pda.gameObject;
 #else
             defPDA = player.pda.prefabScreen;
 #endif

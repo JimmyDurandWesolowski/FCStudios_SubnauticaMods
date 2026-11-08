@@ -45,7 +45,7 @@ namespace FCS_LifeSupportSolutions.Mods.MiniMedBay.mono
         internal void RemoveSingleKit()
         {
 #if SUBNAUTICA
-            var size = CraftData.GetItemSize(TechType.FirstAidKit);
+            var size = TechData.GetItemSize(TechType.FirstAidKit);
 #elif BELOWZERO
             var size = TechData.GetItemSize(TechType.FirstAidKit);
 #endif

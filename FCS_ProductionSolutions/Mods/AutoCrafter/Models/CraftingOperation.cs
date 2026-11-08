@@ -5,9 +5,9 @@ using FCS_AlterraHub.Extensions;
 using FCS_AlterraHub.Mono;
 using FCS_AlterraHub.Registration;
 using FCS_ProductionSolutions.Mods.AutoCrafter.Mono;
-using SMLHelper.V2.Handlers;
+using Nautilus.Handlers;
 #if SUBNAUTICA_STABLE
-using Oculus.Newtonsoft.Json;
+using Newtonsoft.Json;
 #else
 using Newtonsoft.Json;
 #endif
@@ -61,7 +61,7 @@ namespace FCS_ProductionSolutions.Mods.AutoCrafter.Models
             ParentMachineUnitID = unitID;
             TechType = techType;
             Amount = amount;
-            var data = CraftDataHandler.Main.GetTechData(techType);
+            var data = CraftDataHandler.GetRecipeData(techType);
             var returnAmount = data?.craftAmount ?? 1;
             var linkedItems = data?.LinkedItems;
             if (linkedItems != null)

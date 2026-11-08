@@ -11,7 +11,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
 #if SUBNAUTICA
-using Sprite = Atlas.Sprite;
 #endif
 
 namespace FCS_AlterraHub.Patches

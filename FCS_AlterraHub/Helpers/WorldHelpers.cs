@@ -4,12 +4,10 @@ using FCS_AlterraHub.Model;
 using FCS_AlterraHub.Mono;
 using FCS_AlterraHub.Registration;
 using FCSCommon.Utilities;
-using QModManager.API;
-using SMLHelper.V2.Crafting;
-using SMLHelper.V2.Handlers;
+using Nautilus.Crafting;
+using Nautilus.Handlers;
 using UnityEngine;
 #if SUBNAUTICA
-using RecipeData = SMLHelper.V2.Crafting.TechData;
 #endif
 
 namespace FCS_AlterraHub.Helpers
@@ -385,11 +383,12 @@ namespace FCS_AlterraHub.Helpers
         }
 
 #if SUBNAUTICA
-        public static PingType CreatePingType(string id, string pingName, Atlas.Sprite pingSprite)
+        public static PingType CreatePingType(string id, string pingName, UnityEngine.Sprite pingSprite)
         {
             SpriteHandler.RegisterSprite(SpriteManager.Group.Pings, id, pingSprite);
 
-            var pingType = PingHandler.RegisterNewPingType(pingName, pingSprite);
+            // SMLHelper's PingHandler -> Nautilus' EnumHandler with the PingType icon extension.
+            PingType pingType = EnumHandler.AddEntry<PingType>(pingName).WithIcon(pingSprite);
 
             if (!FCSAlterraHubService.InternalAPI.PingTypes.ContainsKey(pingType))
             {
@@ -417,7 +416,7 @@ namespace FCS_AlterraHub.Helpers
 #if SUBNAUTICA
         public static float GetDepth(GameObject gameObject)
         {
-            return gameObject == null ? 0f : Ocean.main.GetDepthOf(gameObject);
+            return gameObject == null ? 0f : Ocean.GetDepthOf(gameObject);
         }
 #elif BELOWZERO
         public static float GetDepth(GameObject gameObject)
@@ -530,7 +529,7 @@ namespace FCS_AlterraHub.Helpers
 
             if (GameModeUtils.RequiresBlueprints())
             {
-                if (!QModServices.Main.ModPresent("UITweaks"))
+                if (!FCS_AlterraHub.Compat.ModServices.ModPresent("UITweaks"))
                 {
                     RecipeData data = GetData(techType);
                     int ingredientCount = data?.ingredientCount ?? 0;
@@ -549,12 +548,12 @@ namespace FCS_AlterraHub.Helpers
                 else
                 {
 #if SUBNAUTICA
-                    if (CraftData.techData.TryGetValue(techType, out CraftData.TechData data))
+                    // 2.0+: recipes live in TechData (CraftData.techData/IIngredient were removed).
+                    var ingredients = TechData.GetIngredients(techType);
+                    if (ingredients != null)
                     {
-                        int ingredientCount = data?.ingredientCount ?? 0;
-                        for (int i = 0; i < ingredientCount; i++)
+                        foreach (Ingredient ingredient in ingredients)
                         {
-                            IIngredient ingredient = data.GetIngredient(i);
                             if (!BlackList.Contains(techType) &&
                                 !CrafterLogic.IsCraftRecipeUnlocked(ingredient.techType))
                             {
@@ -578,7 +577,7 @@ namespace FCS_AlterraHub.Helpers
 
         internal static RecipeData GetData(TechType techType)
         {
-            return CraftDataHandler.GetTechData(techType);
+            return CraftDataHandler.GetRecipeData(techType);
         }
 
         public static bool IsNear(Vector3 a, Vector3 b)
@@ -607,7 +606,7 @@ namespace FCS_AlterraHub.Helpers
         public static float GetOceanDepth()
         {
 #if SUBNAUTICA_STABLE
-            return Ocean.main.GetOceanLevel();
+            return Ocean.GetOceanLevel();
 #else
             return Ocean.GetOceanLevel();
 #endif

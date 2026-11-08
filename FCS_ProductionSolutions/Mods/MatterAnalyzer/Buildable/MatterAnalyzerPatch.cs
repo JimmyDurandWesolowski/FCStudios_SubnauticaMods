@@ -10,17 +10,15 @@ using FCS_ProductionSolutions.Buildable;
 using FCS_ProductionSolutions.Configuration;
 using FCS_ProductionSolutions.Mods.MatterAnalyzer.Mono;
 using FCSCommon.Utilities;
-using SMLHelper.V2.Crafting;
-using SMLHelper.V2.Utility;
+using Nautilus.Crafting;
+using Nautilus.Utility;
 using UnityEngine;
 #if SUBNAUTICA
-using RecipeData = SMLHelper.V2.Crafting.TechData;
-using Sprite = Atlas.Sprite;
 #endif
 
 namespace FCS_ProductionSolutions.Mods.MatterAnalyzer.Buildable
 {
-    internal class MatterAnalyzerPatch : SMLHelper.V2.Assets.Buildable
+    internal class MatterAnalyzerPatch : global::FCS_AlterraHub.Compat.Buildable
     {
         private TechType kitTechType;
         public MatterAnalyzerPatch() : base(Mod.MatterAnalyzerClassName, Mod.MatterAnalyzerFriendlyName, Mod.MatterAnalyzerDescription)

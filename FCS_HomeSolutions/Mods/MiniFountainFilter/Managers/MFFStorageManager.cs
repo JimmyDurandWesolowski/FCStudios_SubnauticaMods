@@ -166,15 +166,12 @@ namespace FCS_HomeSolutions.Mods.MiniFountainFilter.Managers
                 var result = PlayerInteractionHelper.GivePlayerItem(techType);
                 if (result)
                 {
-#if SUBNAUTICA
+#if SUBNAUTICA_LEGACY // pre-2.0 API; 2.0+ shares the Below Zero API below
                     //uGUI_IconNotifier.main.Play(techType, uGUI_IconNotifier.AnimationType.From, null);
                     FMODUWE.PlayOneShot(CraftData.GetPickupSound(techType), Player.main.transform.position, 1f);
 #else
-                    FMODAsset pickupSound = Player.main.GetPickupSound(TechData.GetSoundType(techType));
-                    if (pickupSound)
-                    {
-                        Utils.PlayFMODAsset(pickupSound, Player.main.transform.position, 20f);
-                    }
+                    // Subnautica 2.0+ (same as Pickupable.PlayPickupSound).
+                    FMODUWE.PlayOneShot(TechData.GetSoundPickup(techType), Player.main.transform.position);
 #endif
                     _mono.TankManager.RemoveWater(50);
                 }

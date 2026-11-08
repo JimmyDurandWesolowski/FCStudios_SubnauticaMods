@@ -28,7 +28,7 @@ namespace FCS_EnergySolutions.Mods.AlterraSolarCluster.Mono
         {
             float time = Mathf.Clamp01((MaxDepth -
 #if SUBNAUTICA
-                                        Ocean.main.GetDepthOf(gameObject)
+                                        Ocean.GetDepthOf(gameObject)
 #else
                                         Ocean.GetDepthOf(gameObject)
 #endif

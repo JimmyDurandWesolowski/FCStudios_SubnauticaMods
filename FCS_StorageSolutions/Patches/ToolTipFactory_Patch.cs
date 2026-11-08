@@ -12,7 +12,7 @@ namespace DataStorageSolutions.Patches
     {
         private static TechType _serverTechType;
 
-#if SUBNAUTICA
+#if SUBNAUTICA_LEGACY // pre-2.0 API; 2.0+ shares the Below Zero API below
         public static void GetToolTip(InventoryItem item, ref string __result)
 #else
         public static void GetToolTip(InventoryItem item, TooltipData data)
@@ -37,11 +37,11 @@ namespace DataStorageSolutions.Patches
             GetFilters(sb, isFormatted, controller);
             GetItems(controller, sb);
 
-#if SUBNAUTICA
+#if SUBNAUTICA_LEGACY // pre-2.0 API; 2.0+ shares the Below Zero API below
             __result = sb.ToString();
 #else
             data.prefix.Clear();
-            data.prefix.AppendFormat(sb.ToString());
+            data.prefix.Append(sb); // Append, not AppendFormat: the text may contain braces
 #endif
         }
 

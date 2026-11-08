@@ -1,4 +1,5 @@
 ﻿using System.Reflection;
+using FCS_AlterraHub.Compat;
 using FCS_AlterraHub.Registration;
 using FCS_LifeSupportSolutions.Buildable;
 using FCS_LifeSupportSolutions.Configuration;
@@ -8,8 +9,8 @@ using FCS_LifeSupportSolutions.Mods.EnergyPillVendingMachine.Buildable;
 using FCS_LifeSupportSolutions.Mods.MiniMedBay.Buildable;
 using FCS_LifeSupportSolutions.Spawnables;
 using HarmonyLib;
-using QModManager.API.ModLoading;
-using SMLHelper.V2.Handlers;
+using BepInEx;
+using Nautilus.Handlers;
 
 namespace FCS_LifeSupportSolutions
 {
@@ -19,15 +20,22 @@ namespace FCS_LifeSupportSolutions
      * make sure all build settings line up with the correct engine.
      */
 
-    [QModCore]
-    public class QPatch
+    [BepInPlugin("FCSLifeSupportSolutions", "FCS Life Support Solutions", "1.0.1.13")]
+    [BepInDependency("com.snmodding.nautilus")]
+    [BepInDependency("FCSAlterraHub")]
+    public class QPatch : BaseUnityPlugin
     {
+        // BepInEx entry point (replaces QModManager's [QModPatch]).
+        private void Awake()
+        {
+            Patch();
+        }
+
+
         public static bool IsRefillableOxygenTanksInstalled { get; } =
             TechTypeHandler.ModdedTechTypeExists("HighCapacityTankRefill");
         internal string Version { get; private set; } 
-        internal static Config Configuration { get; } = OptionsPanelHandler.Main.RegisterModOptions<Config>();
-
-        [QModPatch]
+        internal static Config Configuration { get; } = OptionsPanelHandler.RegisterModOptions<Config>();
         public void Patch()
         {
             FCSAlterraHubService.PublicAPI.RegisterModPack(Mod.ModPackID, Mod.ModBundleName, Assembly.GetExecutingAssembly());
@@ -78,7 +86,7 @@ namespace FCS_LifeSupportSolutions
             }
             
             //Register debug commands
-            ConsoleCommandsHandler.Main.RegisterConsoleCommands(typeof(DebugCommands));
+            ConsoleCommandsHandler.RegisterConsoleCommands(typeof(DebugCommands));
 
             var harmony = new Harmony("com.lifesupportsolutions.fstudios");
             harmony.PatchAll(Assembly.GetExecutingAssembly());

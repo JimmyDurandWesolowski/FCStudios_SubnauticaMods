@@ -28,7 +28,8 @@ namespace FCS_AlterraHub.Helpers
                 throw new ArgumentException($"{result} is empty");
             }
 
-            return AssetBundle.LoadFromFile(Path.Combine(Path.Combine(Environment.CurrentDirectory, "QMods"), Path.Combine(modDirName, Path.Combine("Assets", modBundleName))));
+            // Mods now live in BepInEx/plugins instead of QMods.
+            return AssetBundle.LoadFromFile(Path.Combine(BepInEx.Paths.PluginPath, modDirName, "Assets", modBundleName));
         }
 
         public static AssetBundle Asset(string modBundleName)

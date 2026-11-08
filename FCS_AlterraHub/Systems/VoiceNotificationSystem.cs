@@ -5,7 +5,7 @@ using System.Text;
 using FCS_AlterraHub.Helpers;
 using FCSCommon.Utilities;
 using FMOD;
-using SMLHelper.V2.Utility;
+using Nautilus.Utility;
 using UnityEngine;
 
 namespace FCS_AlterraHub.Systems
@@ -95,7 +95,7 @@ namespace FCS_AlterraHub.Systems
                 {
                     DisplayMessage(text);
                 }
-                _currentChannel = AudioUtils.PlaySound(sound, SoundChannel.Master);
+                _currentChannel = FcsAudio.PlaySound(sound, SoundChannel.Master);
                 timeNextPlay = DayNightCycle.main.timePassedAsFloat + seconds;
                 return true;
             }
@@ -135,7 +135,7 @@ namespace FCS_AlterraHub.Systems
                 {
                     DisplayMessage(customString);
                 }
-                AudioUtils.PlaySound(sound, SoundChannel.Voice);
+                FcsAudio.PlaySound(sound, SoundChannel.Voice);
                 return true;
             }
 
@@ -151,9 +151,9 @@ namespace FCS_AlterraHub.Systems
         {
             if(Subtitles.main == null) return;
 #if SUBNAUTICA
-            Subtitles.main.Add(message, null);
+            Subtitles.Add(message, null);
 #else
-            Subtitles.main.AddRawLongInternal(0, new StringBuilder(message), 0, -1, -1);
+            Subtitles.AddRawLong(0, new StringBuilder(message), 0, -1, -1);
 #endif
         }
     }

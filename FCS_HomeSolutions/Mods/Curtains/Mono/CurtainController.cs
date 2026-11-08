@@ -14,7 +14,6 @@ using FCSCommon.Utilities;
 using UnityEngine;
 using UnityEngine.EventSystems;
 #if SUBNAUTICA
- using Sprite = Atlas.Sprite;
 #endif
 
 namespace FCS_HomeSolutions.Mods.Curtains.Mono
@@ -221,7 +220,7 @@ namespace FCS_HomeSolutions.Mods.Curtains.Mono
         public override bool OverrideCustomUseText(out string message)
         {
 
-            message = AuxPatchers.CurtainInteractionFormat(GameInput.GetBindingName(GameInput.Button.AltTool, GameInput.BindingSet.Primary));
+            message = AuxPatchers.CurtainInteractionFormat(FcsInput.GetBindingName(GameInput.Button.AltTool, GameInput.BindingSet.Primary));
             return true;
         }
     }

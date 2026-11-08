@@ -354,7 +354,7 @@ namespace FCS_AlterraHub.Mods.OreConsumer.Mono
         internal float GetDepth()
         {
 #if SUBNAUTICA
-            return gameObject == null ? 0f : Ocean.main.GetDepthOf(gameObject);
+            return gameObject == null ? 0f : Ocean.GetDepthOf(gameObject);
 #elif BELOWZERO
             return gameObject == null ? 0f : Ocean.GetDepthOf(gameObject);
 #endif

@@ -237,7 +237,8 @@ namespace FCS_AlterraHub.Buildables
             var listEntry = encyclopediaEntryPrefab.AddComponent<uGUI_ListEntry>();
             listEntry.layoutElement = encyclopediaEntryPrefab.FindChild("ImageContainer").GetComponentInChildren<LayoutElement>();
 #if SUBNAUTICA
-            listEntry.text = encyclopediaEntryPrefab.GetComponentInChildren<Text>();
+            // 2.0+: uGUI_ListEntry.text is a TextMeshProUGUI.
+            listEntry.text = encyclopediaEntryPrefab.GetComponentInChildren<Text>().ReplaceWithTmp();
 #endif
             listEntry.icon = encyclopediaEntryPrefab.FindChild("ImageContainer").FindChild("Arrow").GetComponent<Image>();
             listEntry.background = encyclopediaEntryPrefab.GetComponent<Image>();

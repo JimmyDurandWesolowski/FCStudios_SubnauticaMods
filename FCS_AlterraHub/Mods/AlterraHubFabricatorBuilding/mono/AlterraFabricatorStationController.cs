@@ -19,7 +19,7 @@ using FCSCommon.Utilities;
 using Story;
 using UnityEngine;
 #if SUBNAUTICA_STABLE
-using Oculus.Newtonsoft.Json;
+using Newtonsoft.Json;
 #else
 using Newtonsoft.Json;
 #endif

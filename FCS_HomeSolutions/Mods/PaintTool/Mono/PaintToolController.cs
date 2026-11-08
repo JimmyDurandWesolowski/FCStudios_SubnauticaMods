@@ -388,9 +388,9 @@ namespace FCS_HomeSolutions.Mods.PaintTool.Mono
         {
             if (string.IsNullOrWhiteSpace(message))
             {
-                message = $"Change Template: {GameInput.GetBindingName(GameInput.Button.AltTool, GameInput.BindingSet.Primary)} | Color Sample {QPatch.Configuration.PaintToolColorSampleKeyCode}";
+                message = $"Change Template: {FcsInput.GetBindingName(GameInput.Button.AltTool, GameInput.BindingSet.Primary)} | Color Sample {QPatch.Configuration.PaintToolColorSampleKeyCode}";
             }
-            return $"Press Change Colors ({QPatch.Configuration.PaintToolSelectColorBackKeyCode})/({QPatch.Configuration.PaintToolSelectColorForwardKeyCode}) | Use Paint Can: {GameInput.GetBindingName(GameInput.Button.Reload, GameInput.BindingSet.Primary)} | {message}";
+            return $"Press Change Colors ({QPatch.Configuration.PaintToolSelectColorBackKeyCode})/({QPatch.Configuration.PaintToolSelectColorForwardKeyCode}) | Use Paint Can: {FcsInput.GetBindingName(GameInput.Button.Reload, GameInput.BindingSet.Primary)} | {message}";
         }
 
         public List<ColorTemplate> GetTemplates()

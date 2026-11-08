@@ -1,7 +1,6 @@
 ﻿namespace FCSCommon.Utilities
 {
     using BepInEx.Logging;
-    using QModManager.API;
     using FCS_AlterraHub;
     using System;
     using System.Diagnostics;
@@ -20,7 +19,7 @@
         {
             if (_logger == null)
             {
-                _logger = Logger.CreateLogSource(QModServices.Main.GetMyMod().DisplayName);
+                _logger = Logger.CreateLogSource(Assembly.GetExecutingAssembly().GetName().Name);
             }
         }
 

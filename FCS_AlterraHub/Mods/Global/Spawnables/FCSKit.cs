@@ -2,12 +2,11 @@
 using FCS_AlterraHub.Buildables;
 using FCS_AlterraHub.Helpers;
 using FCSCommon.Utilities;
-using SMLHelper.V2.Assets;
-using SMLHelper.V2.Utility;
+using FCS_AlterraHub.Compat;
+using Nautilus.Utility;
 using UnityEngine;
 using UnityEngine.UI;
 #if SUBNAUTICA
-using Sprite = Atlas.Sprite;
 #endif
 
 namespace FCS_AlterraHub.Mods.Global.Spawnables

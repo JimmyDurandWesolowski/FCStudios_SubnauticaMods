@@ -10,17 +10,15 @@ using FCS_LifeSupportSolutions.Buildable;
 using FCS_LifeSupportSolutions.Configuration;
 using FCS_LifeSupportSolutions.Mods.OxygenTank.Mono;
 using FCSCommon.Utilities;
-using SMLHelper.V2.Crafting;
-using SMLHelper.V2.Utility;
+using Nautilus.Crafting;
+using Nautilus.Utility;
 using UnityEngine;
 #if SUBNAUTICA
-using RecipeData = SMLHelper.V2.Crafting.TechData;
-using Sprite = Atlas.Sprite;
 #endif
 
 namespace FCS_LifeSupportSolutions.Mods.BaseOxygenTank.Buildable
 {
-    internal class BaseOxygenTankPatch : SMLHelper.V2.Assets.Buildable
+    internal class BaseOxygenTankPatch : global::FCS_AlterraHub.Compat.Buildable
     {
         private bool _isKitType;
         private string _iconName;

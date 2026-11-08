@@ -398,7 +398,7 @@ namespace FCS_ProductionSolutions.Mods.DeepDriller.HeavyDuty.Mono
                 _sb.Append(UnitID);
                 _sb.Append(Environment.NewLine);
                 _sb.Append(AuxPatchers.PressKeyToOperate(
-                    GameInput.GetBindingName(GameInput.Button.Exit, GameInput.BindingSet.Primary),
+                    FcsInput.GetBindingName(GameInput.Button.Exit, GameInput.BindingSet.Primary),
                     FCSDeepDrillerBuildable.DeepDrillerMk3FriendlyName));
                 _sb.Append(Environment.NewLine);
                 _sb.Append(Language.main.GetFormat<int, int>("ThermalPlantStatus",
@@ -410,7 +410,7 @@ namespace FCS_ProductionSolutions.Mods.DeepDriller.HeavyDuty.Mono
                     Mathf.RoundToInt(DeepDrillerPowerManager.GetSourcePower(DeepDrillerPowerSources.Solar)),
                     Mathf.RoundToInt(DeepDrillerPowerManager.GetSourcePowerCapacity(DeepDrillerPowerSources.Solar))));
 
-#if SUBNAUTICA
+#if SUBNAUTICA_LEGACY // pre-2.0 API; 2.0+ shares the Below Zero API below
                 HandReticle.main.SetInteractText(_sb.ToString(), AlterraHub.ViewInPDA(),false,false,HandReticle.Hand.None);
 #else
                 _sb.Append(AlterraHub.ViewInPDA());

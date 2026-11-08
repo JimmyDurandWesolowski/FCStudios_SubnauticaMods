@@ -310,7 +310,7 @@ namespace FCS_ProductionSolutions.Mods.DeepDriller.Managers
         internal float GetDepth()
         {
 #if SUBNAUTICA
-            return gameObject == null ? 0f : Ocean.main.GetDepthOf(gameObject);
+            return gameObject == null ? 0f : Ocean.GetDepthOf(gameObject);
 #elif BELOWZERO
             return gameObject == null ? 0f : Ocean.GetDepthOf(gameObject);
 #endif
@@ -395,7 +395,7 @@ namespace FCS_ProductionSolutions.Mods.DeepDriller.Managers
                 _sb.Clear();
                 _sb.Append(AlterraHub.PleaseClearHands());
 
-#if SUBNAUTICA
+#if SUBNAUTICA_LEGACY // pre-2.0 API; 2.0+ shares the Below Zero API below
                 HandReticle.main.SetInteractText(_sb.ToString(), AlterraHub.ViewInPDA(), false, false, HandReticle.Hand.None);
 #else
                 _sb.Append(AlterraHub.ViewInPDA());
@@ -411,13 +411,13 @@ namespace FCS_ProductionSolutions.Mods.DeepDriller.Managers
                 _sb.Clear();
                 _sb.Append(UnitID);
                 _sb.Append(Environment.NewLine);
-                _sb.Append(AuxPatchers.PressKeyToOperate(GameInput.GetBindingName(GameInput.Button.Exit, GameInput.BindingSet.Primary), "Deep Driller"));
+                _sb.Append(AuxPatchers.PressKeyToOperate(FcsInput.GetBindingName(GameInput.Button.Exit, GameInput.BindingSet.Primary), "Deep Driller"));
 
 
                 if (UseOnScreenUi)
                 {
                     _sb.Append(Environment.NewLine);
-                    _sb.Append($"Press: {GameInput.GetBindingName(GameInput.Button.AltTool, GameInput.BindingSet.Primary)} to open interface."); 
+                    _sb.Append($"Press: {FcsInput.GetBindingName(GameInput.Button.AltTool, GameInput.BindingSet.Primary)} to open interface."); 
 
                     if (GameInput.GetButtonDown(GameInput.Button.AltTool))
                     {
@@ -426,7 +426,7 @@ namespace FCS_ProductionSolutions.Mods.DeepDriller.Managers
                 }
                 _sb.Append(Environment.NewLine);
 
-#if SUBNAUTICA
+#if SUBNAUTICA_LEGACY // pre-2.0 API; 2.0+ shares the Below Zero API below
                 HandReticle.main.SetInteractText(_sb.ToString(), AlterraHub.ViewInPDA(), false, false, HandReticle.Hand.None);
 #else
                 _sb.Append(AlterraHub.ViewInPDA());

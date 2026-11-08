@@ -2,13 +2,13 @@
 using System.Collections.Generic;
 using FCS_AlterraHub.Structs;
 using FCSCommon.Utilities;
-using SMLHelper.V2.Json;
-using SMLHelper.V2.Options;
-using SMLHelper.V2.Options.Attributes;
+using Nautilus.Json;
+using Nautilus.Options;
+using Nautilus.Options.Attributes;
 using UnityEngine;
 using UnityEngine.Events;
 #if SUBNAUTICA_STABLE
-using Oculus.Newtonsoft.Json;
+using Newtonsoft.Json;
 #else
 using Newtonsoft.Json;
 #endif
@@ -28,10 +28,10 @@ namespace FCS_AlterraHub.Configuration
         [JsonIgnore]
         public UnityAction<int> onGameModeChanged;
 
-        [Keybind("Open/Close FCS PDA"), OnChange(nameof(PDAKeyCodeChangedEvent))]
+        [Keybind("Open/Close FCS PDA")]
         public KeyCode FCSPDAKeyCode  = KeyCode.F2;
 
-        [Keybind("FCS PDA Information Button"), OnChange(nameof(PDAKeyCodeChangedEvent))]
+        [Keybind("FCS PDA Information Button")]
         public KeyCode PDAInfoKeyCode  = KeyCode.I;
 
         public List<FCSStoreEntry> AdditionalStoreItems = new();
@@ -67,13 +67,7 @@ namespace FCS_AlterraHub.Configuration
         [Slider("Credit Message Delay", 0f, 600f, DefaultValue = 0, Step = 30.0f, Format = "{0}", Tooltip = "Delays credit messages by the selected amount in seconds.")]
         public float CreditMessageDelay  = 0f;
 
-
-        private void PDAKeyCodeChangedEvent(KeybindChangedEventArgs e)
-        {
-            //uGUI_PowerIndicator_Initialize_Patch.MissionHUD?.UpdateButtonPressLabel();
-        }
-
-        private void ChangeGameModeEvent(ChoiceChangedEventArgs e)
+        private void ChangeGameModeEvent(ChoiceChangedEventArgs<string> e)
         {
             onGameModeChanged?.Invoke(e.Index);
         }

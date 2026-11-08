@@ -6,8 +6,8 @@ using FCS_AlterraHub.Registration;
 using FCS_EnergySolutions.Buildable;
 using FCS_EnergySolutions.Configuration;
 using FCSCommon.Utilities;
-using SMLHelper.V2.Assets;
-using SMLHelper.V2.Handlers;
+using FCS_AlterraHub.Compat;
+using Nautilus.Handlers;
 using UnityEngine;
 
 namespace FCS_EnergySolutions.Mods.Spawnables

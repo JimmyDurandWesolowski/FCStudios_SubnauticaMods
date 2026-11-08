@@ -2,22 +2,20 @@
 using System;
 using System.Collections.Generic;
 using FCS_AlterraHub.Mods.AlterraHubFabricatorBuilding.Mono.DroneSystem;
-using SMLHelper.V2.Crafting;
+using Nautilus.Crafting;
 using System.Collections;
 using System.IO;
 using FCS_AlterraHub.Configuration;
 using FCS_AlterraHub.Helpers;
 using FCSCommon.Utilities;
-using SMLHelper.V2.Utility;
+using Nautilus.Utility;
 using UnityEngine;
 #if SUBNAUTICA
-using Sprite = Atlas.Sprite;
-using RecipeData = SMLHelper.V2.Crafting.TechData;
 #endif
 
 namespace FCS_AlterraHub.Mods.AlterraHubFabricatorBuilding.Buildables
 {
-    internal class DronePortPadHubNewPatcher : SMLHelper.V2.Assets.Buildable
+    internal class DronePortPadHubNewPatcher : global::FCS_AlterraHub.Compat.Buildable
     {
         public override TechGroup GroupForPDA => TechGroup.ExteriorModules;
         public override TechCategory CategoryForPDA => TechCategory.ExteriorModule;

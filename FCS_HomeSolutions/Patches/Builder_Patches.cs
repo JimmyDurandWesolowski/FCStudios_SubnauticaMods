@@ -42,33 +42,38 @@ namespace FCS_HomeSolutions.Patches
             }
         }
 #else
-        [HarmonyPatch(typeof(Builder), nameof(Builder.CheckSpace), new Type[] { typeof(Vector3), typeof(Quaternion), typeof(List<OrientedBounds>), typeof(int), typeof(Collider), })]
+        // Subnautica 2.0+: Builder placement calls the CheckSpace overload that fills an obstacle list
+        // (placement is allowed when the list ends up empty). The original patched the bool overload,
+        // which the builder no longer uses. Same rule as before: a curtain hanging on a window may overlap
+        // exactly one other acceptable base piece.
+        [HarmonyPatch(typeof(Builder), nameof(Builder.CheckSpace), new Type[] { typeof(Vector3), typeof(Quaternion), typeof(List<OrientedBounds>), typeof(int), typeof(Collider), typeof(List<GameObject>) })]
         internal class Builder_CheckSpace_Patch
         {
             [HarmonyPostfix]
-            public static void Postfix(List<OrientedBounds> localBounds, Collider allowedCollider, ref bool __result)
+            public static void Postfix(Collider allowedCollider, List<GameObject> obstacles)
             {
-
-                if (__result || Builder.constructableTechType != Mod.CurtainTechType || localBounds.Count <= 0f)
+                if (obstacles == null || obstacles.Count == 0 || allowedCollider == null ||
+                    Builder.constructableTechType != Mod.CurtainTechType)
                     return;
 
                 var allowedDeconstructable = allowedCollider.gameObject.GetComponentInParent<BaseDeconstructable>();
 
-                if (allowedDeconstructable != null && allowedDeconstructable.recipe == TechType.BaseWindow && Builder.sColliders.Length > 0)
+                if (allowedDeconstructable == null || allowedDeconstructable.recipe != TechType.BaseWindow) return;
+
+                var deconstructables = new List<BaseDeconstructable>();
+                foreach (Collider collider in Builder.sCollidersList)
                 {
-                    List<BaseDeconstructable> deconstructables = new List<BaseDeconstructable>() { };
+                    if (collider == null) continue;
+                    var deconstructable = collider.gameObject.GetComponentInParent<BaseDeconstructable>();
 
-                    for (int i = 0; i < Builder.sColliders.Length; i++)
-                    {
-                        Collider collider = Builder.sColliders[i];
-                        var deconstructable = collider.gameObject.GetComponentInParent<BaseDeconstructable>();
+                    if (deconstructable != null && !deconstructables.Contains(deconstructable))
+                        deconstructables.Add(deconstructable);
+                }
 
-                        if (deconstructable != null && !deconstructables.Contains(deconstructable))
-                            deconstructables.Add(deconstructable);
-                    }
-
-                    if (deconstructables.Count == 1 && !deconstructables.Contains(allowedDeconstructable) && acceptableColliders.Contains(deconstructables[0].recipe))
-                        __result = true;
+                if (deconstructables.Count == 1 && !deconstructables.Contains(allowedDeconstructable) &&
+                    acceptableColliders.Contains(deconstructables[0].recipe))
+                {
+                    obstacles.Clear();
                 }
             }
         }

@@ -10,17 +10,15 @@ using FCS_HomeSolutions.Buildables;
 using FCS_HomeSolutions.Configuration;
 using FCS_HomeSolutions.Mods.FireExtinguisherRefueler.Mono;
 using FCSCommon.Utilities;
-using SMLHelper.V2.Crafting;
-using SMLHelper.V2.Utility;
+using Nautilus.Crafting;
+using Nautilus.Utility;
 using UnityEngine;
 #if SUBNAUTICA
-using RecipeData = SMLHelper.V2.Crafting.TechData;
-using Sprite = Atlas.Sprite;
 #endif
 
 namespace FCS_HomeSolutions.Mods.FireExtinguisherRefueler.Buildable
 {
-    internal partial class FireExtinguisherRefuelerBuildable : SMLHelper.V2.Assets.Buildable
+    internal partial class FireExtinguisherRefuelerBuildable : global::FCS_AlterraHub.Compat.Buildable
     {
         private readonly GameObject _prefab;
         internal const string FireExtinguisherRefuelerClassID = "FireExtinguisherRefueler";
@@ -97,7 +95,7 @@ namespace FCS_HomeSolutions.Mods.FireExtinguisherRefueler.Buildable
                 prefab.AddComponent<FMOD_CustomLoopingEmitter>();
 
                 var feItemSize =
-#if SUBNAUTICA
+#if SUBNAUTICA_LEGACY // pre-2.0 API; 2.0+ shares the Below Zero API below
                     CraftData.GetItemSize
 #else
                     TechData.GetItemSize

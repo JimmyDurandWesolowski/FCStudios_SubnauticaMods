@@ -3,7 +3,6 @@ using FCS_AlterraHub.Mods.FCSPDA.Enums;
 using UnityEngine;
 using UnityEngine.UI;
 #if SUBNAUTICA
-using Sprite = Atlas.Sprite;
 #endif
 
 namespace FCS_AlterraHub.Mods.FCSPDA.Mono.Model
