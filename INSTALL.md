@@ -4,15 +4,23 @@ Unofficial port of the six FCStudios mods (Alterra Hub, Energy, Home, Life Suppo
 Storage Solutions) from QModManager + SMLHelper 2.x to **BepInEx 5 + Nautilus**, for the current
 Subnautica (built and checked against game build **83031**, Unity 2019.4.36f1).
 
-It compiles against the real game and passed static checks (every game API and Harmony patch
-target resolves), but **it has never been run in-game**. Expect bugs; the log is what matters.
+It compiles against the game and passes static checks (every game API and Harmony patch target
+resolves), and has had a first in-game test. Expect bugs; the log is what matters.
 
-## 1. Prerequisites (the `prerequisites/` folder has both)
+This guide covers both kinds of package:
+- **local package** (`package.sh` on a machine with the original mods): includes `prerequisites/`
+  and each mod's `Assets/` folder.
+- **GitHub Actions artifact**: only the plugin DLLs. Download the prerequisites yourself (links
+  below) and add the `Assets/` folders (step 2).
 
-1. **BepInEx 5.4.23.5** — Subnautica_Modding/BepInExPack 5.4.2305 from Thunderstore.
-   Copy the *contents* of `prerequisites/BepInExPack/` into the game folder
-   (next to `Subnautica.exe`).
-2. **Nautilus 1.0.0-pre.56** — copy `prerequisites/Nautilus/` to `Subnautica/BepInEx/plugins/Nautilus/`.
+## 1. Prerequisites
+
+1. **BepInEx 5.4.23.5** — BepInExPack 5.4.2305 for Subnautica (Thunderstore,
+   Subnautica_Modding/BepInExPack), or `prerequisites/BepInExPack/` in a local package.
+   Copy its *contents* into the game folder (next to `Subnautica.exe`).
+2. **Nautilus 1.0.0-pre.56** (https://github.com/SubnauticaModding/Nautilus/releases), or
+   `prerequisites/Nautilus/` in a local package: `Nautilus.dll` goes in
+   `Subnautica/BepInEx/plugins/Nautilus/`.
 3. **Linux / Steam Deck (Proton) only**: Steam → Subnautica → Properties → General → Launch Options:
    `WINEDLLOVERRIDES="winhttp=n,b" %command%`. Not needed on Windows.
 
@@ -32,6 +40,10 @@ Subnautica/BepInEx/plugins/FCS_LifeSupportSolutions/...
 Subnautica/BepInEx/plugins/FCS_ProductionSolutions/...
 Subnautica/BepInEx/plugins/FCS_StorageSolutions/...
 ```
+
+**Assets** (GitHub Actions artifact only): each mod needs the `Assets` folder from the original
+FCStudios release (`QMods/<Mod>/Assets`: asset bundles, icons, audio, encyclopedia data), copied to
+`BepInEx/plugins/<Mod>/Assets`. Without it the mod fails to load its models.
 
 To test step by step, start with only **FCS_AlterraHub** + **FCS_LifeSupportSolutions** (all the
 others need Alterra Hub), then add the rest.

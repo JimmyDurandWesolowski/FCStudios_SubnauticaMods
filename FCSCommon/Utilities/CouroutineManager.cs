@@ -4,7 +4,8 @@ using UnityEngine;
 
 namespace FCSCommon.Utilities
 {
-    public class CouroutineManager
+    // internal: every mod compiles its own copy of FCSCommon (CS0436 when public).
+    internal class CouroutineManager
     {
         public static void WaitCoroutine(IEnumerator func)
         {

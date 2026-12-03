@@ -4,7 +4,7 @@ using UnityEngine;
 namespace FCS_AlterraHub.Objects
 {
     [Serializable]
-    public struct Vec3
+    public struct Vec3 : IEquatable<Vec3>
     {
         public Vec3(float x, float y, float z)
         {
@@ -39,6 +39,24 @@ namespace FCS_AlterraHub.Objects
             return $"X:{X}||Y:{Y}||Z:{Z}";
         }
         
+        // Same field-by-field meaning as the default ValueType.Equals, without reflection
+        // (also silences CS0660/CS0661 for the == / != operators).
+        public bool Equals(Vec3 other) => X.Equals(other.X) && Y.Equals(other.Y) && Z.Equals(other.Z);
+
+        public override bool Equals(object obj) => obj is Vec3 other && Equals(other);
+
+        public override int GetHashCode()
+        {
+            unchecked
+            {
+                int hash = 17;
+                hash = hash * 31 + X.GetHashCode();
+                hash = hash * 31 + Y.GetHashCode();
+                hash = hash * 31 + Z.GetHashCode();
+                return hash;
+            }
+        }
+
         public static bool operator ==(Vec3 first, Vec3 second)
         {
             return Equals(first, second);
@@ -51,7 +69,7 @@ namespace FCS_AlterraHub.Objects
 
         public static bool operator ==(Vec3 first, Vector3 second)
         {
-            return Equals(first.X, second.x) && Equals(first.Y, second.z) && Equals(first.Z, second.z);
+            return first.X.Equals(second.x) && first.Y.Equals(second.y) && first.Z.Equals(second.z);
         }
         public static bool operator !=(Vec3 first, Vector3 second)
         {
