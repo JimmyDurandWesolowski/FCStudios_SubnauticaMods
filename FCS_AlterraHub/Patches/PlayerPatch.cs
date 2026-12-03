@@ -161,7 +161,8 @@ namespace FCS_AlterraHub.Patches
             defPDA = player.pda.prefabScreen;
 #endif
 
-            var pda = GameObject.Instantiate(AlterraHub.FcsPDAPrefab, default, default, true);
+            // Standard Unity overload (UWE's Unity adds an `awake` flag; true == normal Instantiate).
+            var pda = GameObject.Instantiate(AlterraHub.FcsPDAPrefab, Vector3.zero, Quaternion.identity);
             var canvas = pda.GetComponentInChildren<Canvas>();
             if (canvas != null)
                 canvas.sortingLayerID = 1479780821;

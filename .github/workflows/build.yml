@@ -1,0 +1,55 @@
+name: Build mods
+
+# Builds the six BepInEx/Nautilus FCS mods against NuGet reference packages
+# (Subnautica.Nautilus, Subnautica.GameLibs, BepInEx.Core, UnityEngine.Modules; see
+# Directory.Build.props and NuGet.Config): no game files are needed or stored in the repository.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('Directory.Build.props', 'NuGet.Config', 'FCS_*/FCS_*.csproj') }}
+          restore-keys: nuget-${{ runner.os }}-
+
+      - name: Build and assemble plugin folders
+        # No game install on the runner, so the build uses the NuGet reference packages.
+        run: ./package.sh
+
+      - name: Summary
+        run: |
+          {
+            echo "### Built plugins"
+            echo '```'
+            (cd release/FCS_Nautilus_Port && find BepInEx -name '*.dll' | sort)
+            echo '```'
+            echo "The artifact holds the plugin DLLs only. Each mod's \`Assets\` folder (asset bundles,"
+            echo "icons, audio) comes from the original FCStudios release and is not in this repository:"
+            echo "copy it into \`BepInEx/plugins/<Mod>/Assets\` before playing."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FCS_Nautilus_Port-${{ github.sha }}
+          path: release/FCS_Nautilus_Port
+          if-no-files-found: error

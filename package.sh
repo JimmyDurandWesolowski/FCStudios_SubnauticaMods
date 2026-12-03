@@ -10,8 +10,17 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ORIGINALS="${1:-$HERE/..}"
 GAME_DIR="${2:-$HOME/.local/share/Steam/steamapps/common/Subnautica}"
-DOTNET="${DOTNET:-$HERE/../tools/dotnet/dotnet}"
-export DOTNET_ROOT="$(dirname "$DOTNET")" DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
+if [ -z "${DOTNET:-}" ]; then
+  if [ -x "$HERE/../tools/dotnet/dotnet" ]; then
+    DOTNET="$HERE/../tools/dotnet/dotnet"
+    export DOTNET_ROOT="$(dirname "$DOTNET")"   # private SDK copy, not installed system-wide
+  else
+    DOTNET=dotnet                              # e.g. GitHub Actions (actions/setup-dotnet)
+  fi
+fi
+export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
+# Without a game install at GAME_DIR, the build references NuGet packages instead
+# (see Directory.Build.props, UseGameLibsPackage).
 
 MODS=(FCS_AlterraHub FCS_EnergySolutions FCS_HomeSolutions FCS_LifeSupportSolutions FCS_ProductionSolutions FCS_StorageSolutions)
 

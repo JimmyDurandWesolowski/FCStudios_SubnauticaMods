@@ -1,14 +1,20 @@
 <Project>
   <!--
     Shared build settings for the Nautilus port of the FCStudios mods.
-    Builds against the real game install; override on the command line if needed:
-      dotnet build -p:GameDir=/path/to/Subnautica
+    Two reference sources:
+    - a Subnautica install with BepInEx + Nautilus (default when found):
+        dotnet build -p:GameDir=/path/to/Subnautica
+    - NuGet reference packages (CI, or no game install): the Subnautica.Nautilus package and its
+      dependencies (Subnautica.GameLibs, BepInEx.Core, UnityEngine.Modules, ...), restored from
+      nuget.org and nuget.bepinex.dev (see NuGet.Config). Force it with -p:UseGameLibsPackage=true.
+      Subnautica.GameLibs lags the game slightly; the plugins bind by name at runtime.
   -->
   <PropertyGroup>
     <GameDir Condition="'$(GameDir)' == ''">$(HOME)/.local/share/Steam/steamapps/common/Subnautica</GameDir>
     <ManagedDir>$(GameDir)/Subnautica_Data/Managed</ManagedDir>
     <BepInExDir>$(GameDir)/BepInEx</BepInExDir>
     <NautilusDll>$(BepInExDir)/plugins/Nautilus/Nautilus.dll</NautilusDll>
+    <UseGameLibsPackage Condition="'$(UseGameLibsPackage)' == '' and !Exists('$(ManagedDir)/Assembly-CSharp.dll')">true</UseGameLibsPackage>
 
     <TargetFramework>net472</TargetFramework>
     <LangVersion>latest</LangVersion>
@@ -30,7 +36,17 @@
     <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.3" PrivateAssets="all" />
   </ItemGroup>
 
-  <ItemGroup>
+  <!-- Reference packages: compile-time only, nothing is copied next to the plugins. -->
+  <ItemGroup Condition="'$(UseGameLibsPackage)' == 'true'">
+    <PackageReference Include="Subnautica.Nautilus" Version="1.0.0-pre.56" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="Subnautica.GameLibs" Version="82304.0.0-r.0" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="UnityEngine.Modules" Version="2019.4.36" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="BepInEx.Core" Version="5.4.21" PrivateAssets="all" ExcludeAssets="runtime" />
+    <!-- The original project publicized the game assemblies with NStrip; do the same. -->
+    <Publicize Include="Assembly-CSharp;Assembly-CSharp-firstpass" PublicizeTarget="All" PublicizeCompilerGenerated="false" IncludeOriginalAttributesAttribute="true" Strip="false" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(UseGameLibsPackage)' != 'true'">
     <!-- The original project publicized the game assemblies with NStrip; do the same. -->
     <Reference Include="$(ManagedDir)/Assembly-CSharp.dll" Publicize="true" Private="false" />
     <Reference Include="$(ManagedDir)/Assembly-CSharp-firstpass.dll" Publicize="true" Private="false" />
