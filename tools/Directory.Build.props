@@ -1,0 +1,2 @@
+<!-- Stops MSBuild from importing the repository's Directory.Build.props (net472 game-mod settings) for these .NET tools. -->
+<Project />

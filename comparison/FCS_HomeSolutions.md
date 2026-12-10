@@ -1,0 +1,500 @@
+# FCS_HomeSolutions: decompiled vs GitHub source
+
+- Source files compiled (per csproj): 148; decompiled files: 198
+- Types: source 200, decompiled 203
+- Members: source 2874, decompiled 2920
+
+## Summary
+
+| Check | Count |
+|---|---|
+| Types only in source | 0 |
+| Types only in binary | 3 |
+| Members only in source (shared types) | 17 |
+| Members only in binary (shared types) | 49 |
+| Method bodies compared | 1406 |
+| Bodies with identical fingerprint | 1013 |
+| Bodies whose calls differ | 92 |
+| Bodies whose only difference is literals | 301 |
+
+## Types only in source (0)
+
+_none_
+
+## Types only in binary (3)
+
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeboxPages`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxSubwooferController`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.MusicListItemController`
+
+## Members only in source (17)
+
+- `FCS_HomeSolutions.Buildables.ModelPrefab::LoadAsset(4)`
+- `FCS_HomeSolutions.Buildables.ModelPrefab::ShowerLoop`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.BaseJukeBox::_trackedDevice`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.BaseJukeBox::get_Volume`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.BaseJukeBox::GetTrackedPlayerAudioSource(0)`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.BaseJukeBox::HasTrackedJukeBox(1)`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.BaseJukeBox::NextTrack(1)`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.BaseJukeBox::Pause(1)`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.BaseJukeBox::Play(1)`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.BaseJukeBox::PreviousTrack(1)`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.BaseJukeBox::SetTrackSlider(2)`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.BaseJukeBox::SetVolume(2)`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.BaseJukeBox::Stop(1)`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.BaseJukeBox::TrackedDeviceIsNullCheck(0)`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.BaseJukeBox::TrackedDeviceOperationalCheck(0)`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.BaseJukeBox::TrackSliderValue`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.BaseJukeBox::UpdateTrackSlider(0)`
+
+## Members only in binary (49)
+
+- `FCS_HomeSolutions.Buildables.ModelPrefab::JukeboxMusicItemPrefab`
+- `FCS_HomeSolutions.Buildables.ModelPrefab::LoadAudioAsset(3)`
+- `FCS_HomeSolutions.Buildables.ModelPrefab::LoadJukeBoxAudioClips(0)`
+- `FCS_HomeSolutions.Buildables.ModelPrefab::LoadMusicAsset(1)`
+- `FCS_HomeSolutions.Buildables.ModelPrefab::PairedClip`
+- `FCS_HomeSolutions.Buildables.ModelPrefab::PoweringOnClip`
+- `FCS_HomeSolutions.Buildables.ModelPrefab::ReadyToPairClip`
+- `FCS_HomeSolutions.Configuration.JukeBoxDataEntry::IsMuted`
+- `FCS_HomeSolutions.Configuration.JukeBoxDataEntry::IsMutedByHand`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.BaseJukeBox::BaseManager`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.BaseJukeBox::ForceTimeChange(2)`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.BaseJukeBox::GetFirstJukeBox(0)`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.BaseJukeBox::HasJukeBox(0)`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.BaseJukeBox::IsPairing(0)`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.BaseJukeBox::NextTrack(0)`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.BaseJukeBox::Pause(0)`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.BaseJukeBox::Play(0)`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.BaseJukeBox::PlayTrack(1)`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.BaseJukeBox::PreviousTrack(0)`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.BaseJukeBox::SetVolume(1)`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.BaseJukeBox::Stop(0)`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.IJukeBoxDevice::ForceTimeChange(2)`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.IJukeBoxDevice::GetSliderValue(0)`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.IJukeBoxDevice::IsPairing(0)`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxController::_boot`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxController::_isPairing`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxController::_mainScreen`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxController::_musicList`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxController::_musicListContent`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxController::_overlay`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxController::_pairingScreen`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxController::ForceTimeChange(2)`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxController::GetSliderValue(0)`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxController::GotoPage(1)`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxController::IsPairing(0)`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxController::LoadMusicListScreen(0)`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxController::PairJukeBox(0)`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxController::Play(1)#overload1`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxController::SetLabel(1)`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxSpeakerController::_mutedByHand`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxSpeakerController::BypassAudioVolumeSync`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxSpeakerController::CheckIfMuting(0)`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxSpeakerController::GetVolumeFromSave`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxSpeakerController::Mute(0)`
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxSpeakerController::UnMute(0)`
+- `FCS_HomeSolutions.Mods.PeeperLoungeBar.Mono.PeeperLoungeBarController::get_AudioTrack`
+- `FCS_HomeSolutions.Mods.PeeperLoungeBar.Mono.PeeperLoungeBarController::set_AudioTrack`
+- `FCS_HomeSolutions.Structs.SoundEntry::get_Sound`
+- `FCS_HomeSolutions.Structs.SoundEntry::set_Sound`
+
+## Bodies whose calls differ (lowest similarity first) (92)
+
+- `FCS_HomeSolutions.Mods.DisplayBoard.Mono.DisplayScreenController::Save(0)` calls 0%, literals 100% — calls only in binary: `new Tuple`;
+- `FCS_HomeSolutions.Mods.Elevator.Mono.PlatformPoleController::Initialize(1)` calls 0%, literals 100% — calls only in binary: `Combine`, `new Action`;
+- `FCS_HomeSolutions.Mods.Elevator.Mono.PlatformPoleController::OnDestroy(0)` calls 0%, literals 100% — calls only in binary: `Remove`, `new Action`;
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.BaseJukeBox::TrackEndCheck(0)` calls 0%, literals 0% — calls only in source: `GetAudioSource`, `Debug`, `SetTrack`, `GetNextTrack`, `Invoke`; calls only in binary: `GetSliderValue`, `GetFirstJukeBox`, `NextTrack`; literals only in source: "End of track", "Now playing";
+- `FCS_HomeSolutions.Mods.MiniFountainFilter.Managers.TankManager::Initialize(1)` calls 0%, literals 100% — calls only in binary: `Combine`, `new Action`;
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.BaseJukeBox::get_TimeSamples` calls 33%, literals 100% — calls only in binary: `GetValueOrDefault`, `GetFirstJukeBox`;
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxController::RefreshUI(1)` calls 33%, literals 100% — calls only in binary: `SetValueWithoutNotify`, `SetLabel`;
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxController::RegisterDevice(0)` calls 33%, literals 100% — calls only in binary: `Combine`, `new Action`;
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxSpeakerController::OnDestroy(0)` calls 33%, literals 100% — calls only in binary: `Remove`, `new Action`;
+- `FCS_HomeSolutions.Mods.TV.Mono.TVController::OnDestroy(0)` calls 33%, literals 100% — calls only in binary: `Remove`, `new Action`;
+- `FCS_HomeSolutions.Mods.TV.Mono.TVController::Start(0)` calls 33%, literals 0% — calls only in binary: `Combine`, `new Action`; literals only in binary: "DI", "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxController::PlayUpdate(0)` calls 40%, literals 0% — calls only in source: `HasTrackedJukeBox`, `SetValueWithoutNotify`; calls only in binary: `Debug`; literals only in binary: "Time Samples:";
+- `FCS_HomeSolutions.Mods.BunkBed.Buildable.CrewBunkBedPatcher::GetBlueprintRecipe(0)` calls 50%, literals 100% — calls only in source: `new RecipeData`; calls only in binary: `new TechData`, `new Ingredient`;
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.BaseJukeBox::CheckIfBaseHasPower(0)` calls 50%, literals 100% — calls only in source: `GetBaseManager`, `GetPowerUsage`;
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.BaseJukeBox::get_IsPlaying` calls 50%, literals 100% — calls only in binary: `GetFirstJukeBox`;
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.BaseJukeBox::RegisterDevice(1)` calls 50%, literals 100% — calls only in binary: `Contains`;
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBox::GetNextTrack(1)` calls 50%, literals 100% — calls only in source: `new TrackData`;
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBox::GetPreviousTrack(1)` calls 50%, literals 100% — calls only in source: `new TrackData`;
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxController::GetPowerUsage(0)` calls 50%, literals 100% — calls only in binary: `GetValueOrDefault`;
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxController::OnDestroy(0)` calls 50%, literals 100% — calls only in binary: `Remove`, `new Action`;
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxController::OnRefresh(1)` calls 50%, literals 100% — calls only in source: `new TrackData`;
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxController::OnVolumeChanged(1)` calls 50%, literals 100% — calls only in binary: `CalculateVolumePercentage`;
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxSpeakerController::Play(1)` calls 50%, literals 100% — calls only in binary: `Min`;
+- `FCS_HomeSolutions.Mods.LedLights.Buildable.LedLightPatch::GetBlueprintRecipe(0)` calls 50%, literals 100% — calls only in source: `new RecipeData`; calls only in binary: `new TechData`;
+- `FCS_HomeSolutions.Mods.PaintTool.Spawnable.PaintToolSpawnable::GetBlueprintRecipe(0)` calls 50%, literals 0% — calls only in source: `new RecipeData`; calls only in binary: `new TechData`; literals only in binary: "PaintTool_Kit";
+- `FCS_HomeSolutions.Mods.PeeperLoungeBar.Mono.PeeperLoungeBarController::FindAudioClip(1)` calls 50%, literals 100% — calls only in source: `new SoundEntry`;
+- `FCS_HomeSolutions.Mods.Sofas.Buildable.Sofa1Buildable::GetBlueprintRecipe(0)` calls 50%, literals 50% — calls only in source: `new RecipeData`; calls only in binary: `new TechData`, `new Ingredient`; literals only in binary: "Sofa1_Kit";
+- `FCS_HomeSolutions.Mods.Sofas.Buildable.SofaBase::GetBlueprintRecipe(0)` calls 50%, literals 100% — calls only in source: `new RecipeData`; calls only in binary: `new TechData`, `new Ingredient`;
+- `FCS_HomeSolutions.Mods.TrashReceptacle.Buildable.TrashReceptaclePatch::GetBlueprintRecipe(0)` calls 50%, literals 0% — calls only in source: `new RecipeData`; calls only in binary: `new TechData`; literals only in binary: "TrashReceptacle_Kit";
+- `FCS_HomeSolutions.Mods.TrashRecycler.Buildable.TrashRecyclerPatch::GetBlueprintRecipe(0)` calls 50%, literals 0% — calls only in source: `new RecipeData`; calls only in binary: `new TechData`; literals only in binary: "Recycler_Kit";
+- `FCS_HomeSolutions.Mods.TrashRecycler.Mono.Recycler::RemoveItem(1)` calls 50%, literals 100% — calls only in source: `Invoke`; calls only in binary: `onContainerUpdated`;
+- `FCS_HomeSolutions.Patches.SubRoot_Awake::Postfix(1)` calls 50%, literals 100% — calls only in binary: `FindManager`;
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.BaseJukeBox::Update(0)` calls 60%, literals 100% — calls only in source: `TrackedDeviceIsNullCheck`, `TrackedDeviceOperationalCheck`, `UpdateTrackSlider`; calls only in binary: `Reset`;
+- `FCS_HomeSolutions.Buildables.DecorationEntryPatch::GetBlueprintRecipe(0)` calls 67%, literals 100% — calls only in source: `new RecipeData`; calls only in binary: `new TechData`;
+- `FCS_HomeSolutions.Buildables.SignEntryPatch::GetBlueprintRecipe(0)` calls 67%, literals 100% — calls only in source: `new RecipeData`; calls only in binary: `new TechData`;
+- `FCS_HomeSolutions.Mods.Cabinets.Buildable.Cabinet1Buildable::GetBlueprintRecipe(0)` calls 67%, literals 100% — calls only in source: `new RecipeData`; calls only in binary: `new TechData`;
+- `FCS_HomeSolutions.Mods.Cabinets.Buildable.Cabinet2Buildable::GetBlueprintRecipe(0)` calls 67%, literals 100% — calls only in source: `new RecipeData`; calls only in binary: `new TechData`;
+- `FCS_HomeSolutions.Mods.Cabinets.Buildable.Cabinet3Buildable::GetBlueprintRecipe(0)` calls 67%, literals 100% — calls only in source: `new RecipeData`; calls only in binary: `new TechData`;
+- `FCS_HomeSolutions.Mods.Cabinets.Buildable.TVStandBuildable::GetBlueprintRecipe(0)` calls 67%, literals 100% — calls only in source: `new RecipeData`; calls only in binary: `new TechData`;
+- `FCS_HomeSolutions.Mods.CrewLocker.Buildable.CrewLockerBuildable::GetBlueprintRecipe(0)` calls 67%, literals 100% — calls only in source: `new RecipeData`; calls only in binary: `new TechData`;
+- `FCS_HomeSolutions.Mods.DisplayBoard.Buildable.DisplayBoardBuildable::GetBlueprintRecipe(0)` calls 67%, literals 50% — calls only in source: `new RecipeData`; calls only in binary: `new TechData`; literals only in binary: "DisplayBoard_Kit";
+- `FCS_HomeSolutions.Mods.Elevator.Buildable.ElevatorBuildable::GetBlueprintRecipe(0)` calls 67%, literals 50% — calls only in source: `new RecipeData`; calls only in binary: `new TechData`; literals only in binary: "Elevator_Kit";
+- `FCS_HomeSolutions.Mods.FireExtinguisherRefueler.Buildable.FireExtinguisherRefuelerBuildable::GetBlueprintRecipe(0)` calls 67%, literals 50% — calls only in source: `new RecipeData`; calls only in binary: `new TechData`; literals only in binary: "FireExtinguisherRefueler_Kit";
+- `FCS_HomeSolutions.Mods.HologramPoster.Buildable.HologramPosterBuildable::GetBlueprintRecipe(0)` calls 67%, literals 100% — calls only in source: `new RecipeData`; calls only in binary: `new TechData`;
+- `FCS_HomeSolutions.Mods.JukeBox.Buildable.JukeBoxBuildable::GetBlueprintRecipe(0)` calls 67%, literals 50% — calls only in source: `new RecipeData`; calls only in binary: `new TechData`; literals only in binary: "Jukebox_Kit";
+- `FCS_HomeSolutions.Mods.JukeBox.Buildable.JukeBoxSpeakerBuildable::GetBlueprintRecipe(0)` calls 67%, literals 50% — calls only in source: `new RecipeData`; calls only in binary: `new TechData`; literals only in binary: "JukeboxSpeaker_Kit";
+- `FCS_HomeSolutions.Mods.JukeBox.Buildable.JukeBoxSubWooferBuildable::GetBlueprintRecipe(0)` calls 67%, literals 50% — calls only in source: `new RecipeData`; calls only in binary: `new TechData`; literals only in binary: "JukeBoxSubWoofer_Kit";
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.BaseJukeBox::CheckIfPaused(0)` calls 67%, literals 100% — calls only in binary: `GetFirstJukeBox`;
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxController::Play(1)` calls 67%, literals 100% — calls only in binary: `SetValueWithoutNotify`;
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxController::Start(0)` calls 67%, literals 0% — calls only in binary: `CalculateVolumePercentage`; literals only in binary: "JB", "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxSpeakerController::Start(0)` calls 67%, literals 0% — calls only in binary: `Combine`, `new Action`; literals only in binary: "JB", "FCSHomeSolutions", "EnsurePlaying";
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxSpeakerController::Update(0)` calls 67%, literals 100% — calls only in binary: `CheckIfMuting`;
+- `FCS_HomeSolutions.Mods.MiniFountainFilter.Buildables.MiniFountainFilterBuildable::GetBlueprintRecipe(0)` calls 67%, literals 100% — calls only in source: `new RecipeData`; calls only in binary: `new TechData`;
+- `FCS_HomeSolutions.Mods.NeonPlanter.Buildable.NeonPlanterPatch::GetBlueprintRecipe(0)` calls 67%, literals 100% — calls only in source: `new RecipeData`; calls only in binary: `new TechData`;
+- `FCS_HomeSolutions.Mods.QuantumTeleporter.Buildable.QuantumPowerBankChargerBuildable::GetBlueprintRecipe(0)` calls 67%, literals 100% — calls only in source: `new RecipeData`; calls only in binary: `new TechData`;
+- `FCS_HomeSolutions.Mods.QuantumTeleporter.Buildable.QuantumTeleporterBuildable::GetBlueprintRecipe(0)` calls 67%, literals 100% — calls only in source: `new RecipeData`; calls only in binary: `new TechData`;
+- `FCS_HomeSolutions.Mods.QuantumTeleporter.Buildable.QuantumTeleporterVehiclePadBuildable::GetBlueprintRecipe(0)` calls 67%, literals 100% — calls only in source: `new RecipeData`; calls only in binary: `new TechData`;
+- `FCS_HomeSolutions.Mods.Rug.Buildable.Rug::GetBlueprintRecipe(0)` calls 67%, literals 100% — calls only in source: `new RecipeData`; calls only in binary: `new TechData`;
+- `FCS_HomeSolutions.Mods.SeaBreeze.Buildable.SeaBreezeBuildable::GetBlueprintRecipe(0)` calls 67%, literals 100% — calls only in source: `new RecipeData`; calls only in binary: `new TechData`;
+- `FCS_HomeSolutions.Mods.Shower.Buildable.ShowerBuildable::GetBlueprintRecipe(0)` calls 67%, literals 100% — calls only in source: `new RecipeData`; calls only in binary: `new TechData`;
+- `FCS_HomeSolutions.Mods.Sink.Buildable.SinkBuildable::GetBlueprintRecipe(0)` calls 67%, literals 100% — calls only in source: `new RecipeData`; calls only in binary: `new TechData`;
+- `FCS_HomeSolutions.Mods.Stairs.Buildable.StairsBuildable::GetBlueprintRecipe(0)` calls 67%, literals 50% — calls only in source: `new RecipeData`; calls only in binary: `new TechData`; literals only in binary: "Stairs_Kit";
+- `FCS_HomeSolutions.Mods.Stove.Buildable.StoveBuildable::GetBlueprintRecipe(0)` calls 67%, literals 100% — calls only in source: `new RecipeData`; calls only in binary: `new TechData`;
+- `FCS_HomeSolutions.Mods.TV.Buildable.TVPatch::GetBlueprintRecipe(0)` calls 67%, literals 100% — calls only in source: `new RecipeData`; calls only in binary: `new TechData`;
+- `FCS_HomeSolutions.Spawnables.FoodSpawnable::.ctor(1)` calls 67%, literals 100% — calls only in binary: `Combine`;
+- `FCS_HomeSolutions.Mods.MiniFountainFilter.Managers.MFFDisplayManager::Setup(1)` calls 71%, literals 67% — calls only in binary: `Combine`, `new Action`; literals only in binary: "AboveWaterMessage";
+- `FCS_HomeSolutions.Mods.DisplayBoard.Mono.DisplayBoardController::Start(0)` calls 75%, literals 0% — calls only in binary: `Combine`; literals only in binary: "DSB", "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxController::Initialize(0)` calls 75%, literals 46% — calls only in source: `SetTrackSlider`; calls only in binary: `GotoPage`, `ForceTimeChange`, `LoadMusicListScreen`, `StartCoroutine`, `PairJukeBox`; literals only in binary: "fcs01_BP", "fcs01_BS", "fcs01_BLEC", "PlayListBTN", "BackBTN";
+- `FCS_HomeSolutions.Mods.MiniFountainFilter.Managers.MFFStorageManager::Initialize(1)` calls 75%, literals 100% — calls only in binary: `Combine`, `new IsAllowedToAdd`;
+- `FCS_HomeSolutions.Mods.PaintTool.Spawnable.PaintCanSpawnable::.ctor(0)` calls 75%, literals 0% — calls only in binary: `Combine`; literals only in binary: "FCS_PaintCan";
+- `FCS_HomeSolutions.Mods.TrashRecycler.Mono.TrashRecyclerController::OnLoadDisplay(1)` calls 75%, literals 83% — calls only in source: `OrderBy`; calls only in binary: `Remove`, `new Action`, `Combine`; literals only in binary: "recycleItem";
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxController::Update(0)` calls 80%, literals 100% — calls only in binary: `SetValueWithoutNotify`;
+- `FCS_HomeSolutions.Mods.QuantumTeleporter.Spawnables.QuantumPowerBankSpawnable::OnEventListen(0)` calls 80%, literals 33% — calls only in binary: `Combine`; literals only in binary: "QVP", "QT";
+- `FCS_HomeSolutions.Buildables.LabelController::Initialize(0)` calls 83%, literals 100% — calls only in binary: `Combine`;
+- `FCS_HomeSolutions.Mods.QuantumTeleporter.Spawnables.QuantumPowerBankSpawnable::.ctor(0)` calls 83%, literals 100% — calls only in binary: `Combine`;
+- `FCS_HomeSolutions.Mods.QuantumTeleporter.Mono.QuantumPowerBankChargerController::Initialize(0)` calls 85%, literals 64% — calls only in binary: `Combine`, `new IsAllowedToAdd`; literals only in binary: "fcs01_BP", "fcs01_BS", "fcs01_BDEC", "fcs01_BLEC";
+- `FCS_HomeSolutions.Mods.SeaBreeze.Mono.SeaBreezeDisplay::CreateFoodItem(7)` calls 85%, literals 100% — calls only in source: `Select`, `GroupBy`;
+- `FCS_HomeSolutions.Mods.PaintTool.Mono.PaintToolController::Save(2)` calls 86%, literals 100% — calls only in source: `new ColorTemplateSave`;
+- `FCS_HomeSolutions.Mods.QuantumTeleporter.Mono.QTDisplayManager::OnLoadDisplay(1)` calls 86%, literals 57% — calls only in source: `Where`; calls only in binary: `Combine`, `new Action`; literals only in source: "Added Unit"; literals only in binary: "QT", "Added Unit ";
+- `FCS_HomeSolutions.Mods.LedLights.Mono.LedLightController::Save(2)` calls 88%, literals 0% — calls only in source: `new Vec3`; literals only in source: "Saving ID"; literals only in binary: "Saving ID ";
+- `FCS_HomeSolutions.Mods.Microwave.Mono.CookerController::Update(0)` calls 88%, literals 100% — calls only in source: `new CookingItem`;
+- `FCS_HomeSolutions.Mods.PeeperLoungeBar.Mono.PeeperLoungeBarController::CreateAquariumBTN(0)` calls 88%, literals 100% — calls only in binary: `Combine`;
+- `FCS_HomeSolutions.Mods.SeaBreeze.Mono.SeaBreezeController::Initialize(0)` calls 88%, literals 17% — calls only in binary: `Combine`, `new Action`; literals only in binary: "fcs01_BP", "fcs01_BS", "fcs01_BLEC", "Seabreeze", "fcs01_BDEC";
+- `FCS_HomeSolutions.Mods.QuantumTeleporter.Mono.QuantumTeleporterController::Start(0)` calls 89%, literals 50% — calls only in binary: `Combine`; literals only in binary: "QT", "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.SeaBreeze.Mono.SeaBreezeDisplay::FindAllComponents(0)` calls 89%, literals 91% — calls only in binary: `Combine`, `new Action`; literals only in source: ":"; literals only in binary: ":\n";
+- `FCS_HomeSolutions.Patches.ElevatorHUD::OnLoadDisplay(0)` calls 89%, literals 100% — calls only in source: `OrderByDescending`;
+- `FCS_HomeSolutions.Mods.TrashRecycler.Mono.TrashRecyclerController::Initialize(0)` calls 89%, literals 56% — calls only in binary: `Combine`, `new Action`; literals only in source: "Initialization Complete:", "| ID"; literals only in binary: "Recycler", "fcs01_BP", "recycleItem", "fcs01_BDEC", "Initialization Complete: ";
+- `FCS_HomeSolutions.Mods.QuantumTeleporter.Mono.QuantumTeleporterController::Initialize(0)` calls 90%, literals 70% — calls only in binary: `Combine`, `new Action`; literals only in binary: "fcs01_BP", "fcs01_BLEC", "Quantum Teleporter";
+- `FCS_HomeSolutions.Mods.QuantumTeleporter.Mono.QTDisplayManager::FindAllComponents(0)` calls 90%, literals 90% — calls only in binary: `Combine`, `new Action`; literals only in source: "[FindAllComponents]:"; literals only in binary: "[FindAllComponents]: ";
+- `FCS_HomeSolutions.Mods.Stove.Mono.StoveController::Initialize(0)` calls 91%, literals 60% — calls only in binary: `Combine`; literals only in binary: "fcs01_BP", "fcs01_BDEC";
+- `FCS_HomeSolutions.QPatch::Patch(0)` calls 92%, literals 80% — calls only in binary: `new JukeBoxBuildable`, `new JukeBoxSpeakerBuildable`, `new JukeBoxSubWooferBuildable`, `LoadJukeBoxAudioClips`; literals only in binary: "FCSHomeSolutions", "fcshomesolutionsbundle";
+- `FCS_HomeSolutions.Mods.Microwave.Mono.CookerController::Awake(0)` calls 94%, literals 100% — calls only in source: `new CookingItem`;
+
+## Bodies differing only in literals (301)
+
+- `FCS_HomeSolutions.Buildables.DecorationController::Initialize(0)` literals 0% — literals only in binary: "fcs01_BP", "fcs01_BS", "fcs01_BLEC", "fcs01_BDEC";
+- `FCS_HomeSolutions.Buildables.DecorationController::OnProtoSerialize(1)` literals 20% — literals only in source: "Saving", "Saved"; literals only in binary: "Saving ", "Saved ";
+- `FCS_HomeSolutions.Buildables.DecorationController::Save(2)` literals 0% — literals only in source: "Saving ID"; literals only in binary: "Saving ID ";
+- `FCS_HomeSolutions.Buildables.DecorationController::Start(0)` literals 0% — literals only in binary: "DI", "FCSHomeSolutions";
+- `FCS_HomeSolutions.Buildables.DecorationEntryPatch::GetGameObject(0)` literals 67% — literals only in binary: "FCSHomeSolutions";
+- `FCS_HomeSolutions.Buildables.ModelPrefab::ApplyShaders(2)` literals 0% — literals only in binary: "CurtainPackTemplate_Decal";
+- `FCS_HomeSolutions.Buildables.ModelPrefab::get_BodyMaterial` literals 0% — literals only in source: "_COL"; literals only in binary: "FCSHomeSolutions_COL";
+- `FCS_HomeSolutions.Buildables.ModelPrefab::get_DecalMaterial` literals 0% — literals only in source: "_DECALS"; literals only in binary: "FCSHomeSolutions_DECALS";
+- `FCS_HomeSolutions.Buildables.ModelPrefab::get_DetailsMaterial` literals 0% — literals only in source: "_DETAILS"; literals only in binary: "FCSHomeSolutions_DETAILS";
+- `FCS_HomeSolutions.Buildables.ModelPrefab::get_DetailTexture` literals 0% — literals only in source: "_D"; literals only in binary: "FCSHomeSolutions_D";
+- `FCS_HomeSolutions.Buildables.ModelPrefab::get_EmissionControllerMaterial` literals 0% — literals only in source: "_E_Controller"; literals only in binary: "FCSHomeSolutions_E_Controller";
+- `FCS_HomeSolutions.Buildables.ModelPrefab::get_LUMTexture` literals 0% — literals only in source: "_E"; literals only in binary: "FCSHomeSolutions_E";
+- `FCS_HomeSolutions.Buildables.ModelPrefab::get_NormalTexture` literals 0% — literals only in source: "_N"; literals only in binary: "FCSHomeSolutions_N";
+- `FCS_HomeSolutions.Buildables.ModelPrefab::get_SecondaryMaterial` literals 0% — literals only in source: "_COL_S"; literals only in binary: "FCSHomeSolutions_COL_S";
+- `FCS_HomeSolutions.Buildables.ModelPrefab::get_SpecTexture` literals 0% — literals only in source: "_S"; literals only in binary: "FCSHomeSolutions_S";
+- `FCS_HomeSolutions.Buildables.ModelPrefab::GetPrefab(2)` literals 0% — literals only in source: "Getting Prefab:"; literals only in binary: "Getting Prefab: ";
+- `FCS_HomeSolutions.Buildables.ModelPrefab::GetPrefabFromGlobal(2)` literals 33% — literals only in source: "Getting Prefab:"; literals only in binary: "Getting Prefab: ";
+- `FCS_HomeSolutions.Buildables.ModelPrefab::Initialize(0)` literals 75% — literals only in binary: "fcshomesolutionsbundle", "Elevator", "MusicListItem";
+- `FCS_HomeSolutions.Buildables.ModelPrefab::LoadAssetV2(4)` literals 0% — literals only in source: "Prefab Found!", "Prefab Not Found!"; literals only in binary: " Prefab Found!", " Prefab Not Found!";
+- `FCS_HomeSolutions.Buildables.SignController::Initialize(0)` literals 50% — literals only in binary: "fcs01_BP";
+- `FCS_HomeSolutions.Buildables.SignController::OnProtoSerialize(1)` literals 20% — literals only in source: "Saving", "Saved"; literals only in binary: "Saving ", "Saved ";
+- `FCS_HomeSolutions.Buildables.SignController::Save(2)` literals 0% — literals only in source: "Saving ID"; literals only in binary: "Saving ID ";
+- `FCS_HomeSolutions.Buildables.SignController::Start(0)` literals 50% — literals only in binary: "FCSHomeSolutions";
+- `FCS_HomeSolutions.Buildables.SignEntryPatch::GetGameObject(0)` literals 75% — literals only in binary: "FCSHomeSolutions";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::AddToGlobalNetworkToggle(0)` literals 0% — literals only in source: "_AddToGlobalNetworkToggle"; literals only in binary: "AHS_AddToGlobalNetworkToggle";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::AddToGlobalNetworkToggleDesc(0)` literals 0% — literals only in source: "_AddToGlobalNetworkToggleDesc"; literals only in binary: "AHS_AddToGlobalNetworkToggleDesc";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::BaseNotEnoughPower(0)` literals 0% — literals only in source: "_BaseNotEnoughPower"; literals only in binary: "AHS_BaseNotEnoughPower";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::Cancel(0)` literals 0% — literals only in source: "_Cancel"; literals only in binary: "AHS_Cancel";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::CannotDeleteLevelFormat(1)` literals 0% — literals only in source: "_CannotDeleteLevelFormat"; literals only in binary: "AHS_CannotDeleteLevelFormat";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::ClickToOpenFormatted(1)` literals 0% — literals only in source: "_ClickToOpenFormatted"; literals only in binary: "AHS_ClickToOpenFormatted";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::ClickToOpenRecycle(1)` literals 0% — literals only in source: "_ClickToOpen"; literals only in binary: "AHS_ClickToOpen";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::ClickToRotate(0)` literals 0% — literals only in source: "_ClickToRotate"; literals only in binary: "AHS_ClickToRotate";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::Confirm(0)` literals 0% — literals only in source: "_Confirm"; literals only in binary: "AHS_Confirm";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::CookedFoods(0)` literals 0% — literals only in source: "_CookedFoods"; literals only in binary: "AHS_CookedFoods";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::CookerInventoryFull(0)` literals 0% — literals only in source: "_CookerInventoryFull"; literals only in binary: "AHS_CookerInventoryFull";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::Coordinate(0)` literals 0% — literals only in source: "_Coordinates"; literals only in binary: "AHS_Coordinates";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::CuredFoods(0)` literals 0% — literals only in source: "_CuredFoods"; literals only in binary: "AHS_CuredFoods";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::CurtainInteractionFormat(1)` literals 0% — literals only in source: "_CurtainInteractionFormat"; literals only in binary: "AHS_CurtainInteractionFormat";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::CustomFoods(0)` literals 0% — literals only in source: "_OtherFoods"; literals only in binary: "AHS_OtherFoods";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::DeleteLevelConfirmation(1)` literals 0% — literals only in source: "_DeleteLevelConfirmation"; literals only in binary: "AHS_DeleteLevelConfirmation";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::FailedToRecycleItemFormat(1)` literals 0% — literals only in source: "_FailedToRecycleFormat"; literals only in binary: "AHS_FailedToRecycleFormat";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::FloorLevel(0)` literals 0% — literals only in source: "_FloorLevel"; literals only in binary: "AHS_FloorLevel";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::FloorSelect(1)` literals 0% — literals only in source: "_FloorSelect"; literals only in binary: "AHS_FloorSelect";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::GatesOpenMessage(0)` literals 0% — literals only in source: "_GatesOpenMessage"; literals only in binary: "AHS_GatesOpenMessage";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::GlobalNetwork(0)` literals 0% — literals only in source: "_GlobalNetwork"; literals only in binary: "AHS_GlobalNetwork";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::GlobalNetworkToggle(0)` literals 0% — literals only in source: "_GlobalNetworkToggle"; literals only in binary: "AHS_GlobalNetworkToggle";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::GlobalNetworkToggleDesc(0)` literals 0% — literals only in source: "_GlobalNetworkToggleDesc"; literals only in binary: "AHS_GlobalNetworkToggleDesc";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::GoingToLevelFormat(1)` literals 0% — literals only in source: "_GoingToLevelFormat"; literals only in binary: "AHS_GoingToLevelFormat";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::High(0)` literals 0% — literals only in source: "_High"; literals only in binary: "AHS_High";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::HomeNetworkToggle(0)` literals 0% — literals only in source: "_HomeNetworkToggle"; literals only in binary: "AHS_HomeNetworkToggle";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::HomeNetworkToggleDesc(0)` literals 0% — literals only in source: "_HomeNetworkToggleDesc"; literals only in binary: "AHS_HomeNetworkToggleDesc";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::HoverPadInOperation(0)` literals 0% — literals only in source: "_HoverPadInOperation"; literals only in binary: "AHS_HoverPadInOperation";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::IngredientsFormat(1)` literals 0% — literals only in source: "_IngredientsFormat"; literals only in binary: "AHS_IngredientsFormat";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::LocalNetwork(0)` literals 0% — literals only in source: "_LocalNetwork"; literals only in binary: "AHS_LocalNetwork";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::LocationFormat(1)` literals 0% — literals only in source: "_LocationFormat"; literals only in binary: "AHS_LocationFormat";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::Low(0)` literals 0% — literals only in source: "_Low"; literals only in binary: "AHS_Low";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::Max(0)` literals 0% — literals only in source: "_Max"; literals only in binary: "AHS_Max";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::Min(0)` literals 0% — literals only in source: "_Min"; literals only in binary: "AHS_Min";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::ModNotEmptyFormat(1)` literals 0% — literals only in source: "_ModNotEmptyFormat"; literals only in binary: "AHS_ModNotEmptyFormat";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::MovingTo(0)` literals 0% — literals only in source: "_MovingTo"; literals only in binary: "AHS_MovingTo";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::NoRecyclerConnected(0)` literals 0% — literals only in source: "_NoRecyclerConnected"; literals only in binary: "AHS_NoRecyclerConnected";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::NotEnoughWaterForBottle(0)` literals 0% — literals only in source: "_NotEnoughWaterForBottle"; literals only in binary: "AHS_NotEnoughWaterForBottle";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::NothingToCook(0)` literals 0% — literals only in source: "_NothingToCook"; literals only in binary: "AHS_NothingToCook";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::Order(0)` literals 0% — literals only in source: "_Order"; literals only in binary: "AHS_Order";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::PowerAvailable(0)` literals 0% — literals only in source: "_PowerAvailable"; literals only in binary: "AHS_PowerAvailable";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::PressToToggleLightFormat(6)` literals 33% — literals only in source: "_PressToToggleLight"; literals only in binary: "AHS_PressToToggleLight";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::QuantumPowerBankFull(0)` literals 0% — literals only in source: "_QuantumPowerBankFull"; literals only in binary: "AHS_QuantumPowerBankFull";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::Rename(0)` literals 0% — literals only in source: "_Rename"; literals only in binary: "AHS_Rename";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::RenameDesc(0)` literals 0% — literals only in source: "_RenameDesc"; literals only in binary: "AHS_RenameDesc";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::Requirements(2)` literals 0% — literals only in source: "_RequirementsFormat"; literals only in binary: "AHS_RequirementsFormat";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::RugInteractionFormat(1)` literals 0% — literals only in source: "_RugInteractionFormat"; literals only in binary: "AHS_RugInteractionFormat";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::Save(0)` literals 0% — literals only in source: "_Save"; literals only in binary: "AHS_Save";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::SaveLevel(0)` literals 0% — literals only in source: "_SaveLevel"; literals only in binary: "AHS_SaveLevel";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::Submit(0)` literals 0% — literals only in source: "_Submit"; literals only in binary: "AHS_Submit";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::TeleportCanceledMessage(0)` literals 0% — literals only in source: "_TeleportCanceledMessage"; literals only in binary: "AHS_TeleportCanceledMessage";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::TeleporterConfirmMessage(0)` literals 0% — literals only in source: "_TeleportConfirmMessage"; literals only in binary: "AHS_TeleportConfirmMessage";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::ToBaseNotEnoughPower(0)` literals 0% — literals only in source: "_ToBaseNotEnoughPower"; literals only in binary: "AHS_ToBaseNotEnoughPower";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::TrashReceptacleDumpLabel(0)` literals 0% — literals only in source: "_TrashReceptacleDumpLabel"; literals only in binary: "AHS_TrashReceptacleDumpLabel";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::TrashRecyclerDumpLabel(0)` literals 0% — literals only in source: "_TrashRecyclerDumpLabel"; literals only in binary: "AHS_TrashRecyclerDumpLabel";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::TrashRecyclerStatusFormat(1)` literals 0% — literals only in source: "_TrashRecyclerStatusFormat"; literals only in binary: "AHS_TrashRecyclerStatusFormat";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::TrashRecyclerStorageFormat(2)` literals 0% — literals only in source: "_TrashRecyclerStorageFormat"; literals only in binary: "AHS_TrashRecyclerStorageFormat";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::TVFormat(1)` literals 0% — literals only in source: "_TVFormat"; literals only in binary: "AHS_TVFormat";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::TVFormatContinued(2)` literals 0% — literals only in source: "_TVFormat2"; literals only in binary: "AHS_TVFormat2";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::UnDockPrawnSuitToEnter(0)` literals 0% — literals only in source: "_UnDockPrawnSuitToEnter"; literals only in binary: "AHS_UnDockPrawnSuitToEnter";
+- `FCS_HomeSolutions.Configuration.AuxPatchers::Waiting(0)` literals 0% — literals only in source: "_Waiting"; literals only in binary: "AHS_Waiting";
+- `FCS_HomeSolutions.Configuration.Config::PortalBrightnessChangeEvent(1)` literals 50% — literals only in binary: "QT";
+- `FCS_HomeSolutions.Configuration.DebugCommands::ClearSeabreezeCommand(1)` literals 67% — literals only in binary: "{0}{1:D3}", "SB";
+- `FCS_HomeSolutions.Configuration.DebugCommands::OnTeleportCommand(1)` literals 60% — literals only in source: "Failed to find teleporter with the ID of :", "Parameters:"; literals only in binary: "Failed to find teleporter with the ID of : ", "Parameters: ";
+- `FCS_HomeSolutions.Configuration.DebugCommands::SavePrefabIDS(0)` literals 33% — literals only in source: "Prefab IDS Saved to"; literals only in binary: "Prefab IDS Saved to ";
+- `FCS_HomeSolutions.Configuration.DebugCommands::SetAllGlobal(1)` literals 50% — literals only in binary: "QT";
+- `FCS_HomeSolutions.Configuration.Mod::get_SaveDataFilename` literals 0% — literals only in source: "SaveData.json"; literals only in binary: "FCSHomeSolutionsSaveData.json";
+- `FCS_HomeSolutions.Configuration.Mod::GetCraftTreeData(1)` literals 0% — literals only in source: "Craftable:", "|"; literals only in binary: "Craftable: {0} | {1} | {2} | {3}";
+- `FCS_HomeSolutions.Configuration.Mod::GetSaveFileDirectory(0)` literals 0% — literals only in binary: "FCSHomeSolutions";
+- `FCS_HomeSolutions.Configuration.Mod::RegisterPaintTool(1)` literals 0% — literals only in source: "Registered Paint tool:"; literals only in binary: "Registered Paint tool: ";
+- `FCS_HomeSolutions.Configuration.Mod::Save(1)` literals 0% — literals only in source: "Attempting to save device:", "| Package Valid:", "Saving device:"; literals only in binary: "Attempting to save device: {0} | Package Valid: {1}", "FCSHomeSolutions", "Saving device: ";
+- `FCS_HomeSolutions.Configuration.Mod::UnRegisterPaintTool(1)` literals 0% — literals only in source: "UnRegistered Paint tool:"; literals only in binary: "UnRegistered Paint tool: ";
+- `FCS_HomeSolutions.Mods.AlienChef.Mono.AlienChefController::SendToSeaBreeze(1)` literals 0% — literals only in binary: "SB";
+- `FCS_HomeSolutions.Mods.BunkBed.Buildable.BunkBedController::Initialize(0)` literals 25% — literals only in binary: "fcs01_BP", "fcs01_BS", "fcs01_BLEC";
+- `FCS_HomeSolutions.Mods.BunkBed.Buildable.BunkBedController::Start(0)` literals 50% — literals only in binary: "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.BunkBed.Buildable.CrewBunkBedPatcher::ProcessBed(2)` literals 50% — literals only in binary: "fcs01_BDEC", "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.Cabinets.Buildable.Cabinet1Buildable::.ctor(0)` literals 50% — literals only in binary: "FCS_Cabinet_01";
+- `FCS_HomeSolutions.Mods.Cabinets.Buildable.Cabinet2Buildable::.ctor(0)` literals 50% — literals only in binary: "FCS_Cabinet_02";
+- `FCS_HomeSolutions.Mods.Cabinets.Buildable.Cabinet3Buildable::.ctor(0)` literals 50% — literals only in binary: "FCS_Cabinet_03";
+- `FCS_HomeSolutions.Mods.Cabinets.Buildable.TVStandBuildable::GetGameObject(0)` literals 80% — literals only in binary: "FCS_CabinetTVSet";
+- `FCS_HomeSolutions.Mods.Cabinets.Mono.CabinetController::Initialize(0)` literals 43% — literals only in binary: "fcs01_BP", "fcs01_BS", "fcs01_BDEC", "fcs01_BLEC";
+- `FCS_HomeSolutions.Mods.Cabinets.Mono.CabinetController::Start(0)` literals 0% — literals only in binary: "CB", "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.CrewLocker.Buildable.CrewLockerBuildable::GetGameObject(0)` literals 62% — literals only in binary: "FCS_CrewLocker", "FCSHomeSolutions", "fcs01_BDEC";
+- `FCS_HomeSolutions.Mods.Curtains.Mono.CurtainController::Initialize(0)` literals 25% — literals only in binary: "fcs01_BP", "fcs01_BS", "fcs01_BLEC";
+- `FCS_HomeSolutions.Mods.Curtains.Mono.CurtainController::LoadImage(1)` literals 0% — literals only in binary: "CurtainPackTemplate_Decal";
+- `FCS_HomeSolutions.Mods.Curtains.Mono.CurtainController::OnProtoSerialize(1)` literals 20% — literals only in source: "Saving", "Saved"; literals only in binary: "Saving ", "Saved ";
+- `FCS_HomeSolutions.Mods.Curtains.Mono.CurtainController::Save(2)` literals 0% — literals only in source: "Saving ID"; literals only in binary: "Saving ID ";
+- `FCS_HomeSolutions.Mods.Curtains.Mono.CurtainController::Start(0)` literals 50% — literals only in binary: "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.DisplayBoard.Buildable.DisplayBoardBuildable::.ctor(0)` literals 33% — literals only in binary: "FCS_DisplayBoard", "DisplayBoard_Kit";
+- `FCS_HomeSolutions.Mods.DisplayBoard.Buildable.DisplayBoardBuildable::GetGameObject(0)` literals 67% — literals only in binary: "fcs01_BDEC";
+- `FCS_HomeSolutions.Mods.DisplayBoard.Mono.DisplayBoardController::Initialize(0)` literals 71% — literals only in binary: "fcs01_BP", "GetData";
+- `FCS_HomeSolutions.Mods.DisplayBoard.Mono.DisplayBoardController::OnProtoSerialize(1)` literals 20% — literals only in source: "Saving", "Saved"; literals only in binary: "Saving ", "Saved ";
+- `FCS_HomeSolutions.Mods.DisplayBoard.Mono.DisplayBoardController::Save(2)` literals 0% — literals only in source: "Saving ID"; literals only in binary: "Saving ID ";
+- `FCS_HomeSolutions.Mods.DisplayBoard.Mono.DisplayScreenController::Initialize(1)` literals 78% — literals only in binary: "QueryTemperature", "GetTime", "GetBaseHullStrength", "GetBiome";
+- `FCS_HomeSolutions.Mods.Elevator.Buildable.ElevatorBuildable::.ctor(0)` literals 50% — literals only in binary: "Elevator_Kit";
+- `FCS_HomeSolutions.Mods.Elevator.Buildable.ElevatorBuildable::GetGameObject(0)` literals 75% — literals only in binary: "fcs01_BDEC";
+- `FCS_HomeSolutions.Mods.Elevator.Mono.FCSElevatorController::AddNewFloor(4)` literals 75% — literals only in binary: "fcs01_BDEC";
+- `FCS_HomeSolutions.Mods.Elevator.Mono.FCSElevatorController::Initialize(0)` literals 77% — literals only in binary: "fcs01_BP", "fcs01_BS", "UpdateAudioCheck";
+- `FCS_HomeSolutions.Mods.Elevator.Mono.FCSElevatorController::OnProtoSerialize(1)` literals 20% — literals only in source: "Saving", "Saved"; literals only in binary: "Saving ", "Saved ";
+- `FCS_HomeSolutions.Mods.Elevator.Mono.FCSElevatorController::Save(2)` literals 0% — literals only in source: "Saving ID"; literals only in binary: "Saving ID ";
+- `FCS_HomeSolutions.Mods.Elevator.Mono.FCSElevatorController::Start(0)` literals 0% — literals only in binary: "EV", "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.Elevator.Mono.ScreenController::Initialize(1)` literals 92% — literals only in binary: "UpdateScreen";
+- `FCS_HomeSolutions.Mods.FireExtinguisherRefueler.Buildable.FireExtinguisherRefuelerBuildable::.ctor(0)` literals 33% — literals only in binary: "FCS_FireExtinguisherRefueler", "FireExtinguisherRefueler_Kit";
+- `FCS_HomeSolutions.Mods.FireExtinguisherRefueler.Mono.FireExtinguisherRefuelerController::CanDeconstruct(1)` literals 0% — literals only in binary: "Fire Extinguisher Refueler";
+- `FCS_HomeSolutions.Mods.FireExtinguisherRefueler.Mono.FireExtinguisherRefuelerController::FindExtinguisher(0)` literals 0% — literals only in binary: "FindExtinguisher";
+- `FCS_HomeSolutions.Mods.FireExtinguisherRefueler.Mono.FireExtinguisherRefuelerController::Initialize(0)` literals 57% — literals only in binary: "fcs01_BP", "fcs01_BLEC", "FindExtinguisher";
+- `FCS_HomeSolutions.Mods.FireExtinguisherRefueler.Mono.FireExtinguisherRefuelerController::OnProtoSerialize(1)` literals 20% — literals only in source: "Saving", "Saved"; literals only in binary: "Saving ", "Saved ";
+- `FCS_HomeSolutions.Mods.FireExtinguisherRefueler.Mono.FireExtinguisherRefuelerController::Save(2)` literals 0% — literals only in source: "Saving ID"; literals only in binary: "Saving ID ";
+- `FCS_HomeSolutions.Mods.FireExtinguisherRefueler.Mono.FireExtinguisherRefuelerController::Start(0)` literals 0% — literals only in binary: "FER", "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.FireExtinguisherRefueler.Mono.FireExtinguisherRefuelerController::UpdateColor(0)` literals 0% — literals only in binary: "fcs01_BLEC";
+- `FCS_HomeSolutions.Mods.HologramPoster.Buildable.HologramPosterBuildable::.ctor(0)` literals 50% — literals only in binary: "HologramPosterSmall";
+- `FCS_HomeSolutions.Mods.HologramPoster.Buildable.HologramPosterBuildable::GetGameObject(0)` literals 50% — literals only in binary: "fcs01_BDEC", "fcs01_BLEC";
+- `FCS_HomeSolutions.Mods.HologramPoster.Mono.HologramPosterController::Initialize(0)` literals 0% — literals only in binary: "fcs01_BP", "fcs01_BS";
+- `FCS_HomeSolutions.Mods.HologramPoster.Mono.HologramPosterController::OnProtoSerialize(1)` literals 20% — literals only in source: "Saving", "Saved"; literals only in binary: "Saving ", "Saved ";
+- `FCS_HomeSolutions.Mods.HologramPoster.Mono.HologramPosterController::Save(2)` literals 0% — literals only in source: "Saving ID"; literals only in binary: "Saving ID ";
+- `FCS_HomeSolutions.Mods.HologramPoster.Mono.HologramPosterController::Start(0)` literals 0% — literals only in binary: "HGP", "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.JukeBox.Buildable.JukeBoxBuildable::.ctor(0)` literals 33% — literals only in binary: "Jukebox", "Jukebox_Kit";
+- `FCS_HomeSolutions.Mods.JukeBox.Buildable.JukeBoxBuildable::GetGameObject(0)` literals 75% — literals only in binary: "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.JukeBox.Buildable.JukeBoxSpeakerBuildable::.ctor(0)` literals 33% — literals only in binary: "JukeBoxSpeaker", "JukeboxSpeaker_Kit";
+- `FCS_HomeSolutions.Mods.JukeBox.Buildable.JukeBoxSpeakerBuildable::GetGameObject(0)` literals 75% — literals only in binary: "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.JukeBox.Buildable.JukeBoxSubWooferBuildable::.ctor(0)` literals 33% — literals only in binary: "JukeBoxSubWoofer", "JukeBoxSubWoofer_Kit";
+- `FCS_HomeSolutions.Mods.JukeBox.Buildable.JukeBoxSubWooferBuildable::GetGameObject(0)` literals 75% — literals only in binary: "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBox::GetAudioFromFile(1)` literals 33% — literals only in source: "Trying to load audio :"; literals only in binary: "Trying to load audio : ";
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBox::GetWaveFromMp3(1)` literals 20% — literals only in source: "Failed to load", ":"; literals only in binary: "Failed to load ", " : ";
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxController::OnProtoSerialize(1)` literals 20% — literals only in source: "Saving", "Saved"; literals only in binary: "Saving ", "Saved ";
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxController::Save(2)` literals 0% — literals only in source: "Saving ID"; literals only in binary: "Saving ID ";
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxSpeakerController::Initialize(0)` literals 0% — literals only in binary: "fcs01_BP", "fcs01_BS", "fcs01_BLEC", "fcs01_BDEC";
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxSpeakerController::OnProtoSerialize(1)` literals 20% — literals only in source: "Saving", "Saved"; literals only in binary: "Saving ", "Saved ";
+- `FCS_HomeSolutions.Mods.JukeBox.Mono.JukeBoxSpeakerController::Save(2)` literals 0% — literals only in source: "Saving ID"; literals only in binary: "Saving ID ";
+- `FCS_HomeSolutions.Mods.JukeBox.Spectrum.AudioSyncColor::FindMaterial(0)` literals 50% — literals only in binary: "fcs01_BLEC";
+- `FCS_HomeSolutions.Mods.LedLights.Buildable.LedLightPatch::GetGameObject(0)` literals 75% — literals only in binary: "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.LedLights.Mono.LedLightController::Initialize(0)` literals 60% — literals only in binary: "fcs01_BP", "fcs01_BS", "fcs01_BLEC", "fcs01_BDEC";
+- `FCS_HomeSolutions.Mods.LedLights.Mono.LedLightController::OnProtoSerialize(1)` literals 20% — literals only in source: "Saving", "Saved"; literals only in binary: "Saving ", "Saved ";
+- `FCS_HomeSolutions.Mods.LedLights.Mono.LedLightController::Start(0)` literals 50% — literals only in binary: "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.LedLights.Mono.LedLightController::TurnOffDevice(0)` literals 0% — literals only in binary: "fcs01_BLEC";
+- `FCS_HomeSolutions.Mods.LedLights.Mono.LedLightController::TurnOnDevice(0)` literals 0% — literals only in binary: "fcs01_BLEC";
+- `FCS_HomeSolutions.Mods.Microwave.Mono.CookerController::GetCookingTime(0)` literals 0% — literals only in source: "Cooking Time Set to:"; literals only in binary: "Cooking Time Set to: ";
+- `FCS_HomeSolutions.Mods.MiniFountainFilter.Buildables.MiniFountainFilterBuildable::.ctor(0)` literals 50% — literals only in binary: "FCS_MiniFountainFilter";
+- `FCS_HomeSolutions.Mods.MiniFountainFilter.Buildables.MiniFountainFilterBuildable::AdditionalPatching(0)` literals 40% — literals only in source: "Receptacle"; literals only in binary: "MFF_OnHover", "MFF_UnitNotEmpty", "MFF_StorageLabel", "Mini Filter & Fountain Receptacle", "MFF_BottleKey";
+- `FCS_HomeSolutions.Mods.MiniFountainFilter.Buildables.MiniFountainFilterBuildable::Bottles(0)` literals 0% — literals only in binary: "MFF_BottleKey";
+- `FCS_HomeSolutions.Mods.MiniFountainFilter.Buildables.MiniFountainFilterBuildable::GetGameObject(0)` literals 71% — literals only in binary: "FCSHomeSolutions", "fcs01_BDEC";
+- `FCS_HomeSolutions.Mods.MiniFountainFilter.Buildables.MiniFountainFilterBuildable::OnHover(0)` literals 0% — literals only in binary: "MFF_OnHover";
+- `FCS_HomeSolutions.Mods.MiniFountainFilter.Buildables.MiniFountainFilterBuildable::StorageLabel(0)` literals 0% — literals only in binary: "MFF_StorageLabel";
+- `FCS_HomeSolutions.Mods.MiniFountainFilter.Buildables.MiniFountainFilterBuildable::TankPercentage(0)` literals 0% — literals only in binary: "MFF_TankPercentage";
+- `FCS_HomeSolutions.Mods.MiniFountainFilter.Buildables.MiniFountainFilterBuildable::UnitNotEmpty(0)` literals 0% — literals only in binary: "MFF_UnitNotEmpty";
+- `FCS_HomeSolutions.Mods.MiniFountainFilter.Managers.MFFDisplayManager::FindAllComponents(0)` literals 79% — literals only in source: "0", "[FindAllComponents]:"; literals only in binary: "0 ", "[FindAllComponents]: ";
+- `FCS_HomeSolutions.Mods.MiniFountainFilter.Mono.MiniFountainFilterController::Initialize(0)` literals 67% — literals only in binary: "fcs01_BP", "UpdateSystem";
+- `FCS_HomeSolutions.Mods.MiniFountainFilter.Mono.MiniFountainFilterController::OnEnable(0)` literals 0% — literals only in source: "Loaded"; literals only in binary: "Loaded Mini Filter & Fountain";
+- `FCS_HomeSolutions.Mods.MiniFountainFilter.Mono.MiniFountainFilterController::OnProtoSerialize(1)` literals 0% — literals only in source: "Saving", "Saved"; literals only in binary: "Saving Mini Filter & Fountain", "Saved Mini Filter & Fountain";
+- `FCS_HomeSolutions.Mods.MiniFountainFilter.Mono.MiniFountainFilterController::Start(0)` literals 0% — literals only in binary: "MFF", "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.NeonPlanter.Buildable.NeonPlanterPatch::.ctor(0)` literals 67% — literals only in binary: "FCS_NeonPlanter";
+- `FCS_HomeSolutions.Mods.NeonPlanter.Mono.NeonPlanterController::Initialize(0)` literals 0% — literals only in binary: "fcs01_BP", "fcs01_BS", "fcs01_BLEC";
+- `FCS_HomeSolutions.Mods.NeonPlanter.Mono.NeonPlanterController::OnProtoSerialize(1)` literals 20% — literals only in source: "Saving", "Saved"; literals only in binary: "Saving ", "Saved ";
+- `FCS_HomeSolutions.Mods.NeonPlanter.Mono.NeonPlanterController::Save(2)` literals 0% — literals only in source: "Saving ID"; literals only in binary: "Saving ID ";
+- `FCS_HomeSolutions.Mods.NeonPlanter.Mono.NeonPlanterController::Start(0)` literals 0% — literals only in binary: "NOP", "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.PaintTool.Mono.PaintToolController::ChangeColor(1)` literals 0% — literals only in binary: "fcs01_BP";
+- `FCS_HomeSolutions.Mods.PaintTool.Mono.PaintToolController::CreateCustomUseMessage(1)` literals 29% — literals only in source: "Press Change Colors (", ")/(", ") | Use Paint Can:", "|"; literals only in binary: "Press Change Colors ({0})/({1}) | Use Paint Can: {2} | {3}";
+- `FCS_HomeSolutions.Mods.PaintTool.Mono.PaintToolController::Initialize(0)` literals 80% — literals only in binary: "PaintCan", "fcs01_BDEC";
+- `FCS_HomeSolutions.Mods.PaintTool.Mono.PaintToolController::OnProtoSerialize(1)` literals 20% — literals only in source: "Saving", "Saved"; literals only in binary: "Saving ", "Saved ";
+- `FCS_HomeSolutions.Mods.PaintTool.Mono.PaintToolController::SavePrefabClassId(1)` literals 0% — literals only in source: "Added", "|", "to prefab List"; literals only in binary: "Added ", " | ", " to prefab List";
+- `FCS_HomeSolutions.Mods.PaintTool.Spawnable.PaintToolSpawnable::.ctor(0)` literals 25% — literals only in binary: "FCS_PaintTool", "PaintTool_Kit", "Alterra Paint Tool";
+- `FCS_HomeSolutions.Mods.PaintTool.Spawnable.PaintToolSpawnable::GetGameObject(0)` literals 67% — literals only in binary: "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.PeeperLoungeBar.Buildable.PeeperLoungeBarPatch::GetGameObject(0)` literals 75% — literals only in binary: "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.PeeperLoungeBar.Buildable.PeeperLoungeBarPatch::LoadPeeperLoungeTracks(0)` literals 56% — literals only in source: "Peeper Lounge Path:", "Loaded Peeper Lounge Bar track:"; literals only in binary: "Peeper Lounge Path: ", "Loaded Peeper Lounge Bar track: ";
+- `FCS_HomeSolutions.Mods.PeeperLoungeBar.Mono.PeeperLoungeBarController::Initialize(0)` literals 92% — literals only in binary: "fcs01_BDEC";
+- `FCS_HomeSolutions.Mods.PeeperLoungeBar.Mono.PeeperLoungeBarController::Start(0)` literals 50% — literals only in binary: "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.QuantumTeleporter.Buildable.QuantumPowerBankChargerBuildable::.ctor(0)` literals 50% — literals only in binary: "FCS_QuantumPowerBankCharger";
+- `FCS_HomeSolutions.Mods.QuantumTeleporter.Buildable.QuantumTeleporterBuildable::.ctor(0)` literals 50% — literals only in binary: "QuantumTeleporter";
+- `FCS_HomeSolutions.Mods.QuantumTeleporter.Buildable.QuantumTeleporterVehiclePadBuildable::.ctor(0)` literals 50% — literals only in binary: "FCS_QuantumVehiclePad";
+- `FCS_HomeSolutions.Mods.QuantumTeleporter.Mono.QTDisplayManager::RefreshBaseName(1)` literals 0% — literals only in source: "UnitID:", "-"; literals only in binary: "UnitID: ", " - ";
+- `FCS_HomeSolutions.Mods.QuantumTeleporter.Mono.QuantumPowerBankChargerController::Start(0)` literals 0% — literals only in binary: "QPBC", "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.QuantumTeleporter.Mono.QuantumTeleporterController::OnDestroy(0)` literals 50% — literals only in binary: "QT";
+- `FCS_HomeSolutions.Mods.QuantumTeleporter.Mono.QuantumTeleporterController::OnLabelChanged(2)` literals 50% — literals only in binary: "QT";
+- `FCS_HomeSolutions.Mods.QuantumTeleporter.Mono.QuantumTeleporterController::OnProtoSerialize(1)` literals 0% — literals only in source: "Saving", "Saved"; literals only in binary: "Saving Quantum Teleporter", "Saved Quantum Teleporter";
+- `FCS_HomeSolutions.Mods.QuantumTeleporter.Mono.QuantumTeleporterController::ToggleIsGlobal(0)` literals 50% — literals only in binary: "QT";
+- `FCS_HomeSolutions.Mods.QuantumTeleporter.Mono.QuantumTeleporterVehiclePadController::Initialize(0)` literals 57% — literals only in binary: "fcs01_BP", "fcs01_BS", "fcs01_BLEC";
+- `FCS_HomeSolutions.Mods.QuantumTeleporter.Mono.QuantumTeleporterVehiclePadController::Start(0)` literals 0% — literals only in binary: "QVP", "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.QuantumTeleporter.Spawnables.QuantumPowerBankPowerManager::UpdateColor(0)` literals 0% — literals only in binary: "fcs01_BLEC";
+- `FCS_HomeSolutions.Mods.QuantumTeleporter.Spawnables.QuantumPowerBankSpawnable::GetGameObject(0)` literals 0% — literals only in binary: "fcs01_BDEC";
+- `FCS_HomeSolutions.Mods.QuantumTeleporter.Spawnables.QuantumPowerBankSpawnable::Teleport(1)` literals 75% — literals only in source: "Failed to find teleporter with the ID of :"; literals only in binary: "Failed to find teleporter with the ID of : ";
+- `FCS_HomeSolutions.Mods.Rug.Mono.RugController::Initialize(0)` literals 0% — literals only in binary: "fcs01_BP", "fcs01_BS", "fcs01_BLEC";
+- `FCS_HomeSolutions.Mods.Rug.Mono.RugController::LoadImage(1)` literals 0% — literals only in binary: "CurtainPackTemplate_Decal";
+- `FCS_HomeSolutions.Mods.Rug.Mono.RugController::OnProtoSerialize(1)` literals 20% — literals only in source: "Saving", "Saved"; literals only in binary: "Saving ", "Saved ";
+- `FCS_HomeSolutions.Mods.Rug.Mono.RugController::Save(2)` literals 0% — literals only in source: "Saving ID"; literals only in binary: "Saving ID ";
+- `FCS_HomeSolutions.Mods.Rug.Mono.RugController::Start(0)` literals 50% — literals only in binary: "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.SeaBreeze.Buildable.SeaBreezeAuxPatcher::AdditionalPatching(0)` literals 45% — literals only in source: "Edit", "Name"; literals only in binary: "OnSeabreezeHover", "SeaBreezeStorage", "SeaBreezeNoPower", "FCSWorkBenechErrorMessage", "SeaBreezeFull";
+- `FCS_HomeSolutions.Mods.SeaBreeze.Buildable.SeaBreezeAuxPatcher::ColorPicker(0)` literals 0% — literals only in binary: "SB_ColorPicker";
+- `FCS_HomeSolutions.Mods.SeaBreeze.Buildable.SeaBreezeAuxPatcher::DumpButton(0)` literals 0% — literals only in binary: "SB_DumpButton";
+- `FCS_HomeSolutions.Mods.SeaBreeze.Buildable.SeaBreezeAuxPatcher::DumpMessage(0)` literals 0% — literals only in binary: "SB_DumpMessage";
+- `FCS_HomeSolutions.Mods.SeaBreeze.Buildable.SeaBreezeAuxPatcher::FoodCButton(0)` literals 0% — literals only in binary: "SB_FoodCButton";
+- `FCS_HomeSolutions.Mods.SeaBreeze.Buildable.SeaBreezeAuxPatcher::ItemNotAllowed(0)` literals 0% — literals only in binary: "ItemNotAllowed";
+- `FCS_HomeSolutions.Mods.SeaBreeze.Buildable.SeaBreezeAuxPatcher::Items(0)` literals 0% — literals only in binary: "SB_Items";
+- `FCS_HomeSolutions.Mods.SeaBreeze.Buildable.SeaBreezeAuxPatcher::NoPower(0)` literals 0% — literals only in binary: "SB_NoPower";
+- `FCS_HomeSolutions.Mods.SeaBreeze.Buildable.SeaBreezeAuxPatcher::NotEmpty(0)` literals 0% — literals only in binary: "SB_NotEmpty";
+- `FCS_HomeSolutions.Mods.SeaBreeze.Buildable.SeaBreezeAuxPatcher::PowerBTNMessage(0)` literals 0% — literals only in binary: "SB_PowerBTNMessage";
+- `FCS_HomeSolutions.Mods.SeaBreeze.Buildable.SeaBreezeAuxPatcher::RenameButton(0)` literals 0% — literals only in binary: "SB_EditName";
+- `FCS_HomeSolutions.Mods.SeaBreeze.Buildable.SeaBreezeAuxPatcher::SeaBreezeFull(0)` literals 0% — literals only in binary: "SeaBreezeFull";
+- `FCS_HomeSolutions.Mods.SeaBreeze.Buildable.SeaBreezeAuxPatcher::StorageLabel(0)` literals 0% — literals only in binary: "SeaBreezeStorage";
+- `FCS_HomeSolutions.Mods.SeaBreeze.Buildable.SeaBreezeAuxPatcher::TakeItemFormat(0)` literals 0% — literals only in binary: "SB_TakeItem";
+- `FCS_HomeSolutions.Mods.SeaBreeze.Buildable.SeaBreezeAuxPatcher::TrashButton(0)` literals 0% — literals only in binary: "SB_TrashButton";
+- `FCS_HomeSolutions.Mods.SeaBreeze.Buildable.SeaBreezeAuxPatcher::TrashMessage(0)` literals 0% — literals only in binary: "SB_TrashMessage";
+- `FCS_HomeSolutions.Mods.SeaBreeze.Buildable.SeaBreezeAuxPatcher::WaterCButton(0)` literals 0% — literals only in binary: "SB_WaterCButton";
+- `FCS_HomeSolutions.Mods.SeaBreeze.Buildable.SeaBreezeBuildable::GetGameObject(0)` literals 60% — literals only in binary: "SeaBreezeFCS32", "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.SeaBreeze.Display.InterfaceButton::OnPointerClick(1)` literals 0% — literals only in source: "Clicked Button:"; literals only in binary: "Clicked Button: ";
+- `FCS_HomeSolutions.Mods.SeaBreeze.Mono.SeaBreezeController::GetNewSeaBreezeName(0)` literals 50% — literals only in binary: "Seabreeze ";
+- `FCS_HomeSolutions.Mods.SeaBreeze.Mono.SeaBreezeController::OnEnable(0)` literals 0% — literals only in source: "Loaded"; literals only in binary: "Loaded Seabreeze";
+- `FCS_HomeSolutions.Mods.SeaBreeze.Mono.SeaBreezeController::OnProtoSerialize(1)` literals 20% — literals only in source: "Saving", "Saved"; literals only in binary: "Saving Seabreeze", "Saved Seabreeze";
+- `FCS_HomeSolutions.Mods.SeaBreeze.Mono.SeaBreezeController::Start(0)` literals 0% — literals only in binary: "SB", "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.SeaBreeze.Mono.SeaBreezeDisplay::Setup(1)` literals 0% — literals only in binary: "UpdateUnitID";
+- `FCS_HomeSolutions.Mods.SeaBreeze.Mono.SeaBreezeDisplay::UpdateScreenLabel(2)` literals 0% — literals only in source: "Label set to"; literals only in binary: "Label set to ";
+- `FCS_HomeSolutions.Mods.SeaBreeze.Mono.SeaBreezeDisplay::UpdateUnitID(0)` literals 25% — literals only in source: "UnitID:"; literals only in binary: "UnitID: ", "UpdateUnitID";
+- `FCS_HomeSolutions.Mods.SeaBreeze.Mono.SeaBreezePowerManager::SetPowerState(1)` literals 0% — literals only in binary: "state";
+- `FCS_HomeSolutions.Mods.SeaBreeze.Patches.StorageContainer_Patches::OnHandClick_Prefix(2)` literals 0% — literals only in binary: "Seabreeze";
+- `FCS_HomeSolutions.Mods.SeaBreeze.Patches.StorageContainer_Patches::OnHandHover_Prefix(2)` literals 0% — literals only in binary: "Seabreeze";
+- `FCS_HomeSolutions.Mods.Shower.Buildable.ShowerBuildable::GetGameObject(0)` literals 60% — literals only in binary: "FCS_Shower", "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.Shower.Mono.ShowerBaseController::Initialize(0)` literals 62% — literals only in binary: "fcs01_BP", "fcs01_BS", "fcs01_BDEC";
+- `FCS_HomeSolutions.Mods.Shower.Mono.ShowerBaseController::OnProtoSerialize(1)` literals 0% — literals only in source: "Saving", "Saved"; literals only in binary: "Saving Shower", "Saved Shower";
+- `FCS_HomeSolutions.Mods.Shower.Mono.ShowerBaseController::Start(0)` literals 0% — literals only in binary: "SW", "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.Sink.Buildable.SinkBuildable::GetGameObject(0)` literals 60% — literals only in binary: "FCS_BathroomSink", "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.Sink.Mono.SinkController::Initialize(0)` literals 50% — literals only in binary: "fcs01_BP", "fcs01_BS", "fcs01_BLEC", "fcs01_BDEC";
+- `FCS_HomeSolutions.Mods.Sink.Mono.SinkController::OnProtoSerialize(1)` literals 0% — literals only in source: "Saving", "Saved"; literals only in binary: "Saving Sink", "Saved Sink";
+- `FCS_HomeSolutions.Mods.Sink.Mono.SinkController::Start(0)` literals 0% — literals only in binary: "SW", "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.Sofas.Buildable.Sofa1Buildable::.ctor(0)` literals 33% — literals only in binary: "Sofia01", "Sofa1_Kit";
+- `FCS_HomeSolutions.Mods.Sofas.Buildable.Sofa1Buildable::ProcessBench(2)` literals 60% — literals only in binary: "fcs01_BDEC", "fcs01_BS";
+- `FCS_HomeSolutions.Mods.Sofas.Buildable.SofaBase::ProcessChair(2)` literals 50% — literals only in binary: "fcs01_BDEC";
+- `FCS_HomeSolutions.Mods.Sofas.Buildable.SofaController::Initialize(0)` literals 25% — literals only in binary: "fcs01_BP", "fcs01_BS", "fcs01_BLEC";
+- `FCS_HomeSolutions.Mods.Sofas.Buildable.SofaController::Start(0)` literals 50% — literals only in binary: "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.Stairs.Buildable.StairsBuildable::.ctor(0)` literals 33% — literals only in binary: "Small_PlatformDoorStairs", "Stairs_Kit";
+- `FCS_HomeSolutions.Mods.Stairs.Buildable.StairsBuildable::GetGameObject(0)` literals 80% — literals only in binary: "fcs01_BDEC";
+- `FCS_HomeSolutions.Mods.Stairs.Mono.StairsController::BuildStairs(4)` literals 0% — literals only in binary: "fcs01_BDEC", "fcs01_BP";
+- `FCS_HomeSolutions.Mods.Stairs.Mono.StairsController::Initialize(0)` literals 0% — literals only in binary: "fcs01_BP", "fcs01_BS", "fcs01_BLEC", "fcs01_BDEC";
+- `FCS_HomeSolutions.Mods.Stairs.Mono.StairsController::OnProtoSerialize(1)` literals 20% — literals only in source: "Saving", "Saved"; literals only in binary: "Saving ", "Saved ";
+- `FCS_HomeSolutions.Mods.Stairs.Mono.StairsController::Save(2)` literals 0% — literals only in source: "Saving ID"; literals only in binary: "Saving ID ";
+- `FCS_HomeSolutions.Mods.Stairs.Mono.StairsController::Start(0)` literals 50% — literals only in binary: "DI", "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.Stove.Buildable.StoveBuildable::GetGameObject(0)` literals 67% — literals only in binary: "FCS_Stove", "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.Stove.Mono.Cooker::GetCookingTime(0)` literals 0% — literals only in source: "Cooking Time Set to:"; literals only in binary: "Cooking Time Set to: ";
+- `FCS_HomeSolutions.Mods.Stove.Mono.Cooker::StartCookingOperation(0)` literals 0% — literals only in source: "Stove", "is cooking."; literals only in binary: "Stove ", " is cooking.";
+- `FCS_HomeSolutions.Mods.Stove.Mono.StoveController::OnProtoSerialize(1)` literals 0% — literals only in source: "Saving", "Saved"; literals only in binary: "Saving Stove", "Saved Stove";
+- `FCS_HomeSolutions.Mods.Stove.Mono.StoveController::SendToSeaBreeze(1)` literals 0% — literals only in binary: "SB";
+- `FCS_HomeSolutions.Mods.Stove.Mono.StoveController::Start(0)` literals 0% — literals only in binary: "STV", "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.TrashReceptacle.Buildable.TrashReceptaclePatch::.ctor(0)` literals 33% — literals only in binary: "FCS_TrashReceptacle", "TrashReceptacle_Kit";
+- `FCS_HomeSolutions.Mods.TrashReceptacle.Mono.TrashReceptacleController::Initialize(0)` literals 0% — literals only in binary: "fcs01_BP", "fcs01_BS", "fcs01_BDEC";
+- `FCS_HomeSolutions.Mods.TrashReceptacle.Mono.TrashReceptacleController::OnHandClick(1)` literals 0% — literals only in binary: "TR";
+- `FCS_HomeSolutions.Mods.TrashReceptacle.Mono.TrashReceptacleController::OnHandHover(1)` literals 0% — literals only in binary: "TR", "Trash Receptacle";
+- `FCS_HomeSolutions.Mods.TrashReceptacle.Mono.TrashReceptacleController::OnProtoSerialize(1)` literals 0% — literals only in source: "Saving", "Saved"; literals only in binary: "Saving Trash Receptacle", "Saved Trash Receptacle";
+- `FCS_HomeSolutions.Mods.TrashReceptacle.Mono.TrashReceptacleController::Save(2)` literals 0% — literals only in source: "Saving ID"; literals only in binary: "Saving ID ";
+- `FCS_HomeSolutions.Mods.TrashReceptacle.Mono.TrashReceptacleController::Start(0)` literals 0% — literals only in binary: "TR", "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.TrashReceptacle.Mono.TrashStorage::AddItemToContainer(1)` literals 33% — literals only in source: "Allowed to add:", "| Recycler:"; literals only in binary: "Allowed to add: ", " | Recycler: ";
+- `FCS_HomeSolutions.Mods.TrashReceptacle.Mono.TrashStorage::FindRecycler(0)` literals 0% — literals only in binary: "RR";
+- `FCS_HomeSolutions.Mods.TrashReceptacle.Mono.TrashStorage::GetRecyclers(0)` literals 0% — literals only in binary: "RR";
+- `FCS_HomeSolutions.Mods.TrashReceptacle.Mono.TrashStorage::GetTotal(0)` literals 0% — literals only in binary: "RR";
+- `FCS_HomeSolutions.Mods.TrashReceptacle.Mono.TrashStorage::IsAllowedToAdd(1)` literals 50% — literals only in binary: "RR";
+- `FCS_HomeSolutions.Mods.TrashRecycler.Buildable.TrashRecyclerPatch::.ctor(0)` literals 33% — literals only in binary: "FCS_Recycler", "Recycler_Kit";
+- `FCS_HomeSolutions.Mods.TrashRecycler.Mono.Recycler::Recycle(0)` literals 67% — literals only in source: "Removing Battery from"; literals only in binary: "Removing Battery from ";
+- `FCS_HomeSolutions.Mods.TrashRecycler.Mono.Recycler::RecycleCoroutine(2)` literals 33% — literals only in source: "Message:"; literals only in binary: "Message: ";
+- `FCS_HomeSolutions.Mods.TrashRecycler.Mono.TrashRecyclerController::CanDeconstruct(1)` literals 0% — literals only in binary: "Recycler";
+- `FCS_HomeSolutions.Mods.TrashRecycler.Mono.TrashRecyclerController::OnProtoSerialize(1)` literals 20% — literals only in source: "Saving", "Saved"; literals only in binary: "Saving ", "Saved ";
+- `FCS_HomeSolutions.Mods.TrashRecycler.Mono.TrashRecyclerController::Save(2)` literals 0% — literals only in source: "Saved HoverPad ID"; literals only in binary: "Saved HoverPad ID ";
+- `FCS_HomeSolutions.Mods.TrashRecycler.Mono.TrashRecyclerController::Start(0)` literals 0% — literals only in binary: "RR", "FCSHomeSolutions", "fcs01_BDEC";
+- `FCS_HomeSolutions.Mods.TV.Buildable.TVPatch::GetGameObject(0)` literals 75% — literals only in binary: "FCSHomeSolutions";
+- `FCS_HomeSolutions.Mods.TV.Mono.TVController::Initialize(0)` literals 86% — literals only in binary: "fcs01_BP";
+- `FCS_HomeSolutions.Mods.TV.Mono.TVController::OnProtoSerialize(1)` literals 20% — literals only in source: "Saving", "Saved"; literals only in binary: "Saving ", "Saved ";
+- `FCS_HomeSolutions.Mods.TV.Mono.TVController::Save(2)` literals 0% — literals only in source: "Saving ID"; literals only in binary: "Saving ID ";
+- `FCS_HomeSolutions.Patches.ElevatorFloorItem_uGUI::Initialize(5)` literals 85% — literals only in source: "Attempting to go to floor with Id:"; literals only in binary: "Attempting to go to floor with Id: ";
+- `FCS_HomeSolutions.Patches.ReleaseEventPrefix_Patch::ReleaseEventPrefix(1)` literals 33% — literals only in source: "Stopping Music:", "from playing due to JukeBox"; literals only in binary: "Stopping Music: ", " from playing due to JukeBox";
+- `FCS_HomeSolutions.Spawnables.FoodSpawnable::GetGameObject(0)` literals 0% — literals only in binary: "fcs01_BDEC";
+- `FCSCommon.Utilities.QuickLogger::CreditMessage(1)` literals 33% — literals only in source: "]"; literals only in binary: "] ";
+- `FCSCommon.Utilities.QuickLogger::Debug(2)` literals 33% — literals only in source: ":DEBUG]"; literals only in binary: ":DEBUG] ";
+- `FCSCommon.Utilities.QuickLogger::DebugError(2)` literals 33% — literals only in source: ":DEBUG_ERROR]"; literals only in binary: ":DEBUG_ERROR] ";
+- `FCSCommon.Utilities.QuickLogger::Error(2)` literals 33% — literals only in source: ":ERROR]"; literals only in binary: ":ERROR] ";
+- `FCSCommon.Utilities.QuickLogger::Error(2)#overload1` literals 20% — literals only in source: ":ERROR]", ":"; literals only in binary: ":ERROR] ", ": ";
+- `FCSCommon.Utilities.QuickLogger::Error(2)#overload2` literals 33% — literals only in source: ":ERROR]"; literals only in binary: ":ERROR] ";
+- `FCSCommon.Utilities.QuickLogger::FormatToSimpleVersion(1)` literals 0% — literals only in source: "."; literals only in binary: "{0}.{1}.{2}.{3}";
+- `FCSCommon.Utilities.QuickLogger::Info(2)` literals 33% — literals only in source: ":INFO]"; literals only in binary: ":INFO] ";
+- `FCSCommon.Utilities.QuickLogger::Message(2)` literals 33% — literals only in source: "] :"; literals only in binary: "] : ";
+- `FCSCommon.Utilities.QuickLogger::ModMessage(1)` literals 33% — literals only in source: "]"; literals only in binary: "] ";
+- `FCSCommon.Utilities.QuickLogger::Warning(2)` literals 33% — literals only in source: ":WARN]"; literals only in binary: ":WARN] ";
+
